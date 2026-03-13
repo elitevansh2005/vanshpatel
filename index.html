@@ -1,0 +1,5329 @@
+<!DOCTYPE html>
+<!-- saved from url=(0033)https://localhost/index/index.php -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vansh - Web Designer &amp; Developer</title>
+    <!-- <link rel="stylesheet" href="style.css"> -->
+    <link rel="stylesheet" href="./index_files/all.min.css">
+    <link href="./index_files/css2" rel="stylesheet">
+    <link rel="stylesheet" href="https://localhost/index/assets/css/reviews.css">
+    <link href="./index_files/css2(1)" rel="stylesheet">
+    <script src="./index_files/jquery-3.6.0.min.js.download"></script>
+    <style>
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box
+    }
+
+    html {
+        scroll-behavior: smooth
+    }
+
+    body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        background: #000;
+        color: #fff;
+        overflow-x: hidden;
+        /* cursor: none;     */
+    }
+
+    /* ============ PRELOADER ============ */
+    .preloader {
+        position: fixed;
+        inset: 0;
+        background: #000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999
+    }
+
+    .preloader-text {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: clamp(2rem, 8vw, 5rem);
+        font-weight: 700;
+        letter-spacing: .1em;
+        color: #fff;
+        animation: fadeInOut 2.2s ease-in-out forwards
+    }
+
+    @keyframes fadeInOut {
+        0% {
+            opacity: 0;
+            transform: scale(.95)
+        }
+
+        50% {
+            opacity: 1
+        }
+
+        100% {
+            opacity: 0;
+            transform: scale(1.05)
+        }
+    }
+
+
+
+    /* ============ NAV ============ */
+
+    nav a::after {
+        background-color: currentColor;
+    }
+
+    nav.dark a::after {
+        background-color: #000;
+    }
+
+
+    .social-icon i {
+        color: #000;
+        font-size: 2em;
+        /* Optional: adjust icon size */
+        margin: 0 8px;
+        /* Optional: add space between icons */
+        transition: color 0.3s;
+    }
+
+    .social-icon:hover i {
+        color: #444;
+        /* Optional: slightly lighter on hover */
+    }
+
+    /* Default nav (for dark background) */
+    nav a {
+        color: #fff;
+        text-decoration: none;
+        font-size: 0.9rem;
+        font-weight: 500;
+        letter-spacing: 0.05em;
+        position: relative;
+        text-transform: uppercase;
+        transition: color 0.3s, border-color 0.3s;
+    }
+
+    /* Hover underline effect (already there) */
+    nav a::after {
+        content: '';
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 0;
+        height: 1px;
+        background-color: currentColor;
+        transition: width 0.3s ease;
+    }
+
+    nav a:hover::after {
+        width: 100%;
+    }
+
+    /* 👇 New class for light sections (About, Contact) */
+    nav.dark a {
+        color: #000;
+    }
+
+
+    nav {
+        position: fixed;
+        top: 0;
+        right: 0;
+        padding: 2rem 3rem;
+        display: flex;
+        gap: 3rem;
+        z-index: 1000;
+        font-family: 'Space Grotesk', sans-serif
+    }
+
+    nav a {
+        color: #fff;
+        text-decoration: none;
+        font-size: .9rem;
+        font-weight: 500;
+        letter-spacing: .05em;
+        position: relative;
+        text-transform: uppercase;
+        transition: color .3s
+    }
+
+    nav a::after {
+        content: '';
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 0;
+        height: 1px;
+        background: #fff;
+        transition: width .3s ease
+    }
+
+    nav a:hover::after {
+        width: 100%
+    }
+
+    /* ===== ABOUT SECTION ===== */
+    .about {
+        background-color: #fff;
+        color: #000;
+        padding: clamp(3rem, 10vw, 6rem) clamp(2rem, 5vw, 4rem);
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: clamp(2rem, 5vw, 4rem);
+        align-items: center;
+    }
+
+    .about-left {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .about-image {
+        position: relative;
+        width: 100%;
+        max-width: 450px;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        overflow: hidden;
+        background-color: #eee;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+    }
+
+    .about-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    /* Paper Writing Section */
+    .about-right {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .about-paper {
+        position: relative;
+        background: #fff;
+        width: 100%;
+        min-height: 350px;
+        border-radius: 10px;
+        box-shadow: 0 10px 35px rgba(0, 0, 0, 0.1);
+        padding: 2rem;
+        overflow: hidden;
+    }
+
+    .about-paper::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: repeating-linear-gradient(#fff 0px, #fff 28px, #e7e7e7 29px);
+        opacity: 0.25;
+        pointer-events: none;
+    }
+
+    /* Handwriting animation area */
+    .pencil-animation {
+        position: relative;
+        font-family: 'Patrick Hand', cursive;
+        font-size: clamp(1rem, 2vw, 1.3rem);
+        line-height: 1.8;
+        color: #222;
+        white-space: pre-wrap;
+    }
+
+    .pencil {
+        position: absolute;
+        width: 40px;
+        height: auto;
+        top: 0;
+        left: 0;
+        transform: translate(-20px, -10px);
+        opacity: 0;
+        transition: transform 0.05s ease;
+    }
+
+    #handwriting-text {
+        display: inline-block;
+        font-family: 'Patrick Hand', cursive;
+        font-size: 1.1rem;
+        color: #222;
+        border-right: 2px solid transparent;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+        .about {
+            grid-template-columns: 1fr;
+            text-align: center;
+        }
+
+        .about-left,
+        .about-right {
+            justify-content: center;
+        }
+
+        .about-paper {
+            width: 90%;
+            margin-top: 2rem;
+        }
+    }
+
+
+
+    /* ===== HERO SECTION ===== */
+    .hero {
+        height: 100vh;
+        background: #000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero-seq {
+        position: absolute;
+        top: 22%;
+        /* moved higher to sit above head */
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 0.75rem;
+        z-index: 10;
+        white-space: nowrap;
+        /* 💎 keeps text in one line */
+    }
+
+    .hero-line-top {
+        font-family: 'Inter', sans-serif;
+        font-weight: 400;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: #e6e6e6;
+        font-size: clamp(0.8rem, 2vw, 1rem);
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+
+    .hero-line-main {
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        color: #fff;
+        font-size: clamp(1.4rem, 5vw, 2.4rem);
+        /* 🔥 auto scales for mobile */
+        opacity: 0;
+        transform: scale(0.92);
+        text-align: center;
+        white-space: nowrap;
+        max-width: 90vw;
+        /* prevents cutting at sides */
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+
+
+    .hero-seq.move-up {
+        animation: heroBlockUp 1s ease forwards;
+    }
+
+    @keyframes heroBlockUp {
+        to {
+            transform: translate(-50%, -45%);
+            /* text rises above head */
+        }
+    }
+
+    /* Image (kept same size) */
+    .hero-photo {
+        position: relative;
+        width: min(58vw, 420px);
+        aspect-ratio: 1;
+        border-radius: 20px;
+        overflow: hidden;
+        opacity: 0;
+        transform: scale(0.7);
+        box-shadow: 0 0 0 rgba(255, 255, 255, 0);
+        z-index: 5;
+    }
+
+    .hero-photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: grayscale(100%) contrast(1.1);
+    }
+
+    /* Name overlay */
+    .hero-name-overlay {
+        position: absolute;
+        inset: auto 0 0 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        font-size: clamp(2.2rem, 10vw, 6.6rem);
+        color: #ffffffc9;
+        text-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+        opacity: 0;
+        transform: translateY(18px) scale(0.96);
+    }
+
+    /* ===== ACTIVE NAV LINK STYLE ===== */
+    nav a.active {
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        position: relative;
+    }
+
+    nav a.active::after {
+        width: 100%;
+        background-color: currentColor;
+    }
+
+    /* Subtle glow when active */
+    nav a.active {
+        text-shadow: 0 0 8px currentColor;
+    }
+
+
+    /* Animations */
+    .showTop {
+        animation: fadeUp 0.6s ease 0.2s forwards;
+    }
+
+    .showMain {
+        animation: popIn 0.7s ease 0.9s forwards;
+    }
+
+    @keyframes fadeUp {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes popIn {
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+
+    .hero-photo.reveal {
+        animation: photoIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards, photoGlow 1.6s ease 0.4s forwards;
+    }
+
+    @keyframes photoIn {
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+
+    @keyframes photoGlow {
+        to {
+            box-shadow: 0 30px 80px rgba(255, 255, 255, 0.12);
+        }
+    }
+
+    .hero-name-overlay.reveal {
+        animation: nameRise 0.65s ease 0.25s forwards;
+    }
+
+    @keyframes nameRise {
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    .scanning-line {
+        width: 100%;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, #fff, transparent);
+        position: absolute;
+        bottom: -20px;
+        animation: scan 2s ease-in-out infinite;
+        opacity: 0.35;
+    }
+
+    @keyframes scan {
+
+        0%,
+        100% {
+            transform: scaleX(0);
+            opacity: 0;
+        }
+
+        50% {
+            opacity: 1;
+        }
+    }
+
+
+    /* scanning line (kept subtle) */
+    .scanning-line {
+        width: 100%;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, #fff, transparent);
+        position: absolute;
+        bottom: -20px;
+        animation: scan 2s ease-in-out infinite;
+        opacity: .35
+    }
+
+    @keyframes scan {
+
+        0%,
+        100% {
+            transform: scaleX(0);
+            opacity: 0
+        }
+
+        50% {
+            opacity: 1
+        }
+    }
+
+    /* ============ SKILLS (BLACK & WHITE CIRCLES) ============ */
+    .skills {
+        background: #000;
+        color: #fff;
+        padding: clamp(3rem, 10vw, 6rem) clamp(2rem, 5vw, 4rem)
+    }
+
+    .skills h2 {
+        text-align: center;
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 700;
+        font-size: clamp(1.5rem, 4vw, 2.5rem);
+        margin-bottom: 2rem;
+        letter-spacing: .06em
+    }
+
+    .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 2rem;
+        justify-items: center
+    }
+
+    .skill-circle {
+        position: relative;
+        width: 140px;
+        height: 140px
+    }
+
+    .skill-circle svg {
+        width: 100%;
+        height: 100%;
+        transform: rotate(-90deg)
+    }
+
+    .skill-circle circle {
+        fill: none;
+        stroke-linecap: round;
+        stroke-width: 10
+    }
+
+    .skill-circle .bg {
+        stroke: rgba(255, 255, 255, .18)
+    }
+
+    .skill-circle .progress {
+        stroke: #fff;
+        stroke-dasharray: 339.292;
+        stroke-dashoffset: 339.292;
+        transition: stroke-dashoffset 1.8s ease
+    }
+
+    .skill-inner {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center
+    }
+
+    .skill-inner h4 {
+        font-size: clamp(.7rem, 1.6vw, 1rem);
+        text-transform: uppercase;
+        letter-spacing: .06em
+    }
+
+    .skill-inner .percent {
+        margin-top: 4px;
+        font-weight: 700;
+        font-size: clamp(.9rem, 2vw, 1.2rem)
+    }
+
+    @media (max-width:768px) {
+        .skill-circle {
+            width: 110px;
+            height: 110px
+        }
+
+        nav {
+            padding: 1.5rem;
+            gap: 1.5rem
+        }
+    }
+
+    /* ============ ABOUT / PROJECTS / CONTACT / FOOTER (original styles kept) ============ */
+    .about {
+        background: #fff;
+        color: #000;
+        padding: clamp(3rem, 10vw, 6rem) clamp(2rem, 5vw, 4rem);
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: clamp(2rem, 5vw, 4rem);
+        align-items: center
+    }
+
+    .about-image {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        overflow: hidden;
+        background: #eee;
+        animation: fadeInLeft 1s ease-out
+    }
+
+    .about-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover
+    }
+
+    .about-content {
+        animation: fadeInRight 1s ease-out
+    }
+
+    .about-content h2 {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: clamp(1.5rem, 4vw, 2.5rem);
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+        letter-spacing: -.01em
+    }
+
+    .about-content p {
+        font-size: clamp(.95rem, 2vw, 1.1rem);
+        line-height: 1.8;
+        color: #333;
+        margin-bottom: 1.5rem;
+        font-weight: 300
+    }
+
+    .separator-line {
+        width: 40px;
+        height: 2px;
+        background: #000;
+        margin-bottom: 2rem;
+        animation: expandWidth .8s ease-out
+    }
+
+    @keyframes expandWidth {
+        from {
+            width: 0
+        }
+
+        to {
+            width: 40px
+        }
+    }
+
+    .cv-button {
+        padding: .75rem 1.5rem;
+        background: transparent;
+        border: 1.5px solid #000;
+        color: #000;
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: .85rem;
+        font-weight: 500;
+        letter-spacing: .05em;
+        cursor: pointer;
+        transition: .3s;
+        text-transform: uppercase
+    }
+
+    .cv-button:hover {
+        background: #000;
+        color: #fff;
+        transform: translateY(-2px)
+    }
+
+    @keyframes fadeInLeft {
+        from {
+            opacity: 0;
+            transform: translateX(-50px)
+        }
+
+        to {
+            opacity: 1;
+            transform: translateX(0)
+        }
+    }
+
+    @keyframes fadeInRight {
+        from {
+            opacity: 0;
+            transform: translateX(50px)
+        }
+
+        to {
+            opacity: 1;
+            transform: translateX(0)
+        }
+    }
+
+    .projects {
+        background: #000;
+        color: #fff;
+        padding: clamp(3rem, 10vw, 6rem) clamp(2rem, 5vw, 4rem)
+    }
+
+    .projects-header {
+        text-align: center;
+        margin-bottom: 4rem
+    }
+
+    .projects-header h2 {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: clamp(1.5rem, 4vw, 2.5rem);
+        font-weight: 700;
+        margin-bottom: 1rem
+    }
+
+    .filter-buttons {
+        display: flex;
+        display: none;
+        justify-content: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+        margin-bottom: 3rem
+    }
+
+    .filter-btn {
+        padding: .5rem 1.2rem;
+        background: transparent;
+        border: 1px solid #666;
+        color: #aaa;
+        font-size: .85rem;
+        font-weight: 500;
+        letter-spacing: .05em;
+        cursor: pointer;
+        transition: .3s;
+        font-family: 'Inter', sans-serif;
+        text-transform: uppercase
+    }
+
+    .filter-btn.active {
+        background: #fff;
+        color: #000;
+        border-color: #fff
+    }
+
+    .filter-btn:hover {
+        border-color: #fff;
+        color: #fff
+    }
+
+    .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem
+    }
+
+.project-card {
+    overflow: visible;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+        display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 12px;
+    align-items: start;
+
+}
+
+    .project-card.hidden {
+        /* display: none */
+    }
+
+    @keyframes scaleIn {
+        from {
+            opacity: 0;
+            transform: scale(.9)
+        }
+
+        to {
+            opacity: 1;
+            transform: scale(1)
+        }
+    }
+
+    .project-image {
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #222, #333);
+        filter: grayscale(100%);
+        transition: .4s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3rem;
+        color: #555
+    }
+
+    .project-card:hover .project-image {
+        filter: grayscale(0%) brightness(1.2);
+        transform: scale(1.05)
+    }
+
+    .project-info {
+        position: absolute;
+        inset: auto 0 0 0;
+        background: linear-gradient(to top, rgba(0, 0, 0, .95), transparent);
+        padding: 2rem 1.5rem 1.5rem;
+        transform: translateY(100%);
+        transition: transform .4s
+    }
+
+    .project-card:hover .project-info {
+        transform: translateY(0)
+    }
+
+    .project-title {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-bottom: .5rem
+    }
+
+    .project-description {
+        font-size: .85rem;
+        color: #ccc;
+        line-height: 1.5
+    }
+
+    .project-tag {
+        display: inline-block;
+        font-size: .75rem;
+        background: rgba(255, 255, 255, .1);
+        padding: .3rem .8rem;
+        border-radius: 20px;
+        margin-top: .8rem;
+        margin-right: .5rem;
+        color: #aaa
+    }
+
+    .contact {
+        background: #fff;
+        color: #000;
+        padding: clamp(3rem, 10vw, 6rem) clamp(2rem, 5vw, 4rem);
+        text-align: center
+    }
+
+    .contact h2 {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: clamp(1.5rem, 4vw, 2.8rem);
+        font-weight: 700;
+        margin-bottom: 2rem;
+        letter-spacing: -.01em
+    }
+
+    .contact-form {
+        max-width: 600px;
+        margin: 0 auto 3rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.2rem
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start
+    }
+
+    .form-group label {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: .85rem;
+        font-weight: 500;
+        margin-bottom: .5rem;
+        text-transform: uppercase;
+        letter-spacing: .05em;
+        color: #666
+    }
+
+    .form-group input,
+    .form-group textarea {
+        width: 100%;
+        padding: .75rem 1rem;
+        background: #f5f5f5;
+        border: 1px solid #ddd;
+        font-family: 'Inter', sans-serif;
+        font-size: .95rem;
+        transition: .3s;
+        resize: none
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+        outline: none;
+        background: #fff;
+        border-color: #000
+    }
+
+    .form-group textarea {
+        min-height: 120px
+    }
+
+    .whatsapp-button {
+        padding: 1rem 2rem;
+        background: #000;
+        color: #fff;
+        border: none;
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: .9rem;
+        font-weight: 600;
+        letter-spacing: .05em;
+        cursor: pointer;
+        transition: .3s;
+        text-transform: uppercase
+    }
+
+    .whatsapp-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, .2)
+    }
+
+    .confirmation-message {
+        opacity: 0;
+        transition: opacity .3s;
+        margin-top: 1rem;
+        font-size: .9rem;
+        color: #27ae60
+    }
+
+    .confirmation-message.show {
+        opacity: 1
+    }
+
+    .social-icons {
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+        margin-top: 3rem
+    }
+
+    .social-icon {
+        width: 40px;
+        height: 40px;
+        border: 2px solid #000;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: .3s;
+        font-size: .8rem
+    }
+
+    .social-icon:hover {
+        background: #000;
+        color: #fff;
+        transform: scale(1.1)
+    }
+
+    footer {
+        background: #000;
+        color: #666;
+        padding: 2rem;
+        text-align: center;
+        font-size: .9rem;
+        position: relative
+    }
+
+    .scroll-to-top {
+        position: fixed;
+        bottom: 2rem;
+        right: 2rem;
+        width: 40px;
+        height: 40px;
+        background: #fff;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        opacity: 0;
+        visibility: hidden;
+        transition: .3s;
+        z-index: 100;
+        color: #000;
+        font-size: 1.2rem
+    }
+
+    .scroll-to-top.show {
+        opacity: 1;
+        visibility: visible
+    }
+
+    .scroll-to-top:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, .2)
+    }
+
+    /* Responsive tweaks */
+    @media (max-width:768px) {
+        nav {
+            padding: 1.5rem;
+            gap: 1.5rem
+        }
+
+        nav a {
+            font-size: .75rem
+        }
+
+        .about {
+            grid-template-columns: 1fr;
+            padding: 2rem 1.5rem
+        }
+
+        .projects-grid {
+            grid-template-columns: 1fr
+        }
+
+        .social-icons {
+            gap: 1rem
+        }
+
+        .scroll-to-top {
+            bottom: 1rem;
+            right: 1rem;
+            width: 35px;
+            height: 35px
+        }
+    }
+
+    /* Fade-in sections */
+    section {
+        opacity: 1;
+        animation: fadeInSection .8s ease-out
+    }
+
+    @keyframes fadeInSection {
+        from {
+            opacity: 0;
+            transform: translateY(20px)
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0)
+        }
+    }
+
+    @media (max-width: 400px) {
+        .hero-line-main {
+            font-size: 1.1rem;
+            letter-spacing: 0.05em;
+            white-space: normal;
+            /* allow soft wrapping if absolutely needed */
+            max-width: 95vw;
+        }
+    }
+
+
+    /* ===== CHATBOT STYLE ===== */
+    .chatbot-toggle {
+        position: fixed;
+        bottom: 25px;
+        right: 25px;
+        width: 55px;
+        height: 55px;
+        background: #000;
+        color: #fff;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        cursor: pointer;
+        z-index: 10000;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        transition: all 0.3s ease;
+        display:none;
+    }
+
+    /* Floating auto popup message */
+.chatbot-greeting {
+    position: fixed;
+    bottom: 6rem;
+    right: 1.5rem;
+    background: #000;
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: 14px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.9rem;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(15px);
+    transition: all 0.5s ease;
+    z-index: 999;
+    box-shadow: 0px 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+/* Show animation */
+.chatbot-greeting.show {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+/* Mobile mode */
+@media (max-width: 768px) {
+    .chatbot-greeting {
+        bottom: 7rem;
+        right: 1rem;
+        font-size: 0.85rem;
+        padding: 10px 15px;
+    }
+}
+
+
+    .chatbot-toggle:hover {
+        transform: scale(1.1);
+    }
+
+    .chatbot-container {
+        position: fixed;
+        bottom: 90px;
+        right: 25px;
+        width: 330px;
+        max-height: 450px;
+        background: #fff;
+        color: #000;
+        border-radius: 12px;
+        box-shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
+        overflow: hidden;
+        display: none;
+        flex-direction: column;
+        z-index: 10001;
+        animation: popUp 0.4s ease forwards;
+    }
+
+    @keyframes popUp {
+        from {
+            transform: translateY(30px);
+            opacity: 0;
+        }
+
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+
+    .chatbot-header {
+        background: #000;
+        color: #fff;
+        padding: 12px 15px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 600;
+    }
+
+    .chatbot-header button {
+        background: transparent;
+        color: #fff;
+        border: none;
+        font-size: 1.2rem;
+        cursor: pointer;
+    }
+
+    .chatbot-messages {
+        flex: 1;
+        padding: 12px;
+        overflow-y: auto;
+        font-size: 0.9rem;
+        line-height: 1.4;
+        font-family: 'Inter', sans-serif;
+    }
+
+    .chatbot-messages::-webkit-scrollbar {
+        width: 4px;
+    }
+
+    .chatbot-messages::-webkit-scrollbar-thumb {
+        background: #000;
+    }
+
+    .bot-message,
+    .user-message {
+        background: #f1f1f1;
+        padding: 8px 10px;
+        border-radius: 8px;
+        margin: 6px 0;
+        max-width: 80%;
+        word-wrap: break-word;
+    }
+    
+    /* Move scroll-to-top higher so it never hides under the chatbot */
+#scrollToTop {
+    bottom: 6rem !important;  /* previously 2rem */
+    right: 2rem !important;
+}
+
+/* Mobile mode adjustment */
+@media (max-width: 768px) {
+    #scrollToTop {
+        bottom: 7rem !important; /* push higher for mobile */
+        right: 1.5rem !important;
+    }
+}
+
+
+    .user-message {
+        background: #000;
+        color: #fff;
+        align-self: flex-end;
+        margin-left: auto;
+    }
+
+    .chatbot-input {
+        display: flex;
+        border-top: 1px solid #ddd;
+    }
+
+    .chatbot-input input {
+        flex: 1;
+        border: none;
+        padding: 10px;
+        font-size: 0.9rem;
+        outline: none;
+    }
+
+    .chatbot-input button {
+        background: #000;
+        color: #fff;
+        border: none;
+        padding: 10px 14px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: background 0.3s;
+    }
+
+    .chatbot-input button:hover {
+        background: #222;
+    }
+
+    /* ========== GLASS HERO CUSTOM THEME ========== */
+
+.glass-hero {
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(25px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 25px;
+    padding: 50px 40px;
+    max-width: 850px;
+    text-align: center;
+    animation: fadeIn 1s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+}
+
+/* Buttons */
+.hero-buttons {
+    display: flex;
+    gap: 1.2rem;
+}
+
+.hero-btn {
+    padding: 12px 28px;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s;
+    letter-spacing: 0.03em;
+}
+
+.hero-btn.primary {
+    background: #fff;
+    color: #000;
+}
+
+.hero-btn.primary:hover {
+    background: #e8e8e8;
+}
+
+.hero-btn.secondary {
+    border: 2px solid #fff;
+    color: #fff;
+}
+
+.hero-btn.secondary:hover {
+    background: #fff;
+    color: #000;
+}
+
+/* Animation for whole card */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+
+/* ========== RESPONSIVE GLASS HERO FIX ========== */
+@media (max-width: 768px) {
+
+    .glass-hero {
+        padding: 28px 20px;
+        width: 90%;
+        border-radius: 18px;
+        gap: 1.5rem;
+    }
+
+    /* Make text fit nicely */
+    .hero-line-top {
+        font-size: 0.7rem;
+        letter-spacing: 0.14em;
+    }
+
+    .hero-line-main {
+        font-size: 1.3rem !important;
+        max-width: 90%;
+        white-space: normal;
+        line-height: 1.4;
+    }
+
+    /* Reduce photo size */
+    .hero-photo {
+        width: 68vw !important;
+        max-width: 260px;
+        border-radius: 16px;
+    }
+
+    .hero-name-overlay {
+        font-size: 2.2rem !important;
+        letter-spacing: 0.1em;
+    }
+
+    /* Buttons stack */
+    .hero-buttons {
+        flex-direction: column;
+        width: 100%;
+        gap: 0.8rem;
+    }
+
+    .hero-btn {
+        width: 100%;
+        padding: 12px 0;
+        font-size: 0.95rem;
+    }
+
+    /* Move hero block higher on mobile */
+    #heroSeq.move-up {
+        transform: translate(-50%, -25%) !important;
+    }
+
+    .hero-seq {
+        top: 12% !important;
+    }
+}
+
+/* SUPER SMALL DEVICES (≤ 400px) */
+@media (max-width: 400px) {
+
+    .glass-hero {
+        padding: 20px 16px;
+    }
+
+    .hero-line-main {
+        font-size: 1.15rem !important;
+    }
+
+    .hero-photo {
+        width: 75vw !important;
+    }
+
+    .hero-name-overlay {
+        font-size: 1.8rem !important;
+    }
+}
+
+/* ============================================
+   PREMIUM SKILLS SECTION UPGRADE (Black/White)
+============================================ */
+
+.skills {
+    padding: 4rem 2rem;
+}
+
+.skills h2 {
+    margin-bottom: 3rem;
+    letter-spacing: 0.08em;
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+}
+
+/* Center grid and fix spacing */
+.skills-grid {
+    gap: 2.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+
+/* Make skill circle sharper */
+.skill-circle {
+    width: 150px;
+    height: 150px;
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+.skill-circle:hover {
+    transform: scale(1.05);
+}
+
+.skill-circle svg {
+    transform: rotate(-90deg);
+}
+
+/* Light background ring */
+.skill-circle .bg {
+    stroke: rgba(255, 255, 255, 0.18);
+    stroke-width: 10;
+}
+
+/* Animated progress stroke */
+.skill-circle .progress {
+    stroke: #fff;
+    stroke-width: 10;
+    stroke-linecap: round;
+}
+
+/* Inner text styling */
+.skill-inner h4 {
+    letter-spacing: 0.04em;
+    font-size: 0.9rem;
+    margin-bottom: 3px;
+    color: #ececec;
+}
+
+.skill-inner .percent {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: white;
+}
+
+/* =======================================
+   📱 MOBILE IMPROVEMENTS
+======================================= */
+@media (max-width: 768px) {
+
+    .skills {
+        padding: 3rem 1.2rem;
+    }
+
+    .skills-grid {
+        gap: 2rem;
+        grid-template-columns: repeat(2, 1fr);
+        justify-items: center;
+    }
+
+    .skill-circle {
+        width: 120px;
+        height: 120px;
+    }
+
+    .skill-inner h4 {
+        font-size: 0.75rem;
+    }
+
+    .skill-inner .percent {
+        font-size: 1.1rem;
+    }
+}
+
+/* Super small devices */
+@media (max-width: 420px) {
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .skill-circle {
+        width: 110px;
+        height: 110px;
+    }
+}
+
+
+/* =====================================================
+   ⭐ PREMIUM ABOUT SECTION UPGRADE (White Theme)
+===================================================== */
+
+.about {
+    padding: 5rem 3rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+    background: #fff;
+}
+
+/* ————————————————
+   LEFT SIDE IMAGE
+——————————————— */
+.about-left {
+    display: flex;
+    justify-content: center;
+}
+
+.about-image {
+    width: 100%;
+    max-width: 380px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+    animation: aboutFade 1s ease forwards;
+}
+
+@keyframes aboutFade {
+    from { opacity: 0; transform: translateX(-40px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+.about-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ————————————————
+   RIGHT SIDE PAPER AREA
+——————————————— */
+.about-right {
+    display: flex;
+    justify-content: center;
+}
+
+.about-paper {
+    background: #fff;
+    border-radius: 14px;
+    width: 100%;
+    max-width: 450px;
+    padding: 2rem;
+    box-shadow: 0 15px 45px rgba(0,0,0,0.1);
+    position: relative;
+}
+
+/* subtle paper ruling lines */
+.about-paper::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+        #fff 0px,
+        #fff 28px,
+        #e5e5e5 29px
+    );
+    opacity: 0.15;
+    pointer-events: none;
+}
+
+/* ————————————————
+   HANDWRITING AREA
+——————————————— */
+.pencil-animation {
+    position: relative;
+    font-family: 'Patrick Hand', cursive;
+    font-size: 1.1rem;
+    color: #222;
+    line-height: 1.8;
+    white-space: pre-wrap;
+}
+
+#handwriting-text {
+    display: inline-block;
+    font-family: 'Patrick Hand', cursive;
+    font-size: 1.05rem;
+    color: #222;
+}
+
+.pencil {
+    width: 42px;
+    position: absolute;
+    opacity: 0;
+    transition: transform 0.05s ease;
+}
+
+/* ————————————————
+   📱 MOBILE FIXES
+——————————————— */
+@media (max-width: 768px) {
+
+    .about {
+        grid-template-columns: 1fr;
+        padding: 3rem 1.5rem;
+        gap: 2rem;
+        text-align: center;
+    }
+
+    .about-image {
+        max-width: 260px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    }
+
+    .about-paper {
+        max-width: 95%;
+        padding: 1.5rem;
+    }
+
+    #handwriting-text {
+        font-size: 0.95rem;
+        line-height: 1.7;
+    }
+}
+
+/* Super small screens */
+@media (max-width: 420px) {
+    .about-image {
+        max-width: 220px;
+    }
+    #handwriting-text {
+        font-size: 0.9rem;
+    }
+}
+
+
+/* =====================================================
+   ⭐ PREMIUM PROJECTS SHOWCASE (Black Theme)
+===================================================== */
+
+.projects {
+    padding: 5rem 2rem;
+    background: #000;
+    color: #fff;
+}
+
+/* Section Title */
+.projects-header h2 {
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    letter-spacing: 0.05em;
+}
+
+/* Category Buttons */
+.filter-buttons {
+    margin-top: 1rem;
+    gap: 0.8rem;
+}
+
+.filter-btn {
+    padding: 0.6rem 1.4rem;
+    border-radius: 40px;
+    border: 1px solid #444;
+    color: #ddd;
+    font-size: 0.85rem;
+    transition: 0.3s;
+}
+
+.filter-btn:hover {
+    border-color: #fff;
+    color: #fff;
+}
+
+.filter-btn.active {
+    background: #fff;
+    color: #000;
+    border-color: #fff;
+}
+
+/* ======================
+   Project Grid Upgrade
+====================== */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 2.5rem;
+}
+
+/* PROJECT CARD */
+.project-card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    transition: 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+/* Hover lift */
+.project-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 18px 40px rgba(255, 255, 255, 0.15);
+}
+
+/* Project Image Box */
+.project-image {
+    height: 210px;
+    overflow: hidden;
+    display: flex;
+    background: #111;
+}
+
+.project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.4s ease;
+}
+
+/* Image zoom */
+.project-card:hover img {
+    transform: scale(1.08);
+    filter: brightness(1.18);
+}
+
+/* Project Info */
+.project-info {
+    padding: 1.4rem 1.2rem 1.6rem;
+    background: transparent;
+    backdrop-filter: none;
+    transform: translateY(0);
+    position: relative;
+}
+
+/* Title */
+.project-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+    letter-spacing: 0.02em;
+}
+
+/* Description */
+.project-description {
+    font-size: 0.9rem;
+    color: #d7d7d7;
+    line-height: 1.5;
+    margin-bottom: 0.8rem;
+}
+
+/* Tags */
+.project-tag {
+    font-size: 0.75rem;
+    padding: 0.32rem 0.85rem;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.08);
+    margin-right: 6px;
+    color: #ccc;
+    transition: 0.3s ease;
+}
+
+.project-card:hover .project-tag {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+/* ========================
+   📱 Mobile Improvements
+======================== */
+@media (max-width: 768px) {
+
+    .projects {
+        padding: 3rem 1rem;
+    }
+
+    .project-card {
+        border-radius: 12px;
+    }
+
+    .project-image {
+        height: 190px;
+    }
+
+    .project-title {
+        font-size: 1.15rem;
+    }
+
+    .project-description {
+        font-size: 0.85rem;
+    }
+}
+
+/* Ultra small screens */
+@media (max-width: 420px) {
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ===================================================
+   📱 FIX: Project text hidden on mobile
+=================================================== */
+@media (max-width: 768px) {
+
+    /* Make project info ALWAYS visible */
+    .project-info {
+        position: relative !important;
+        transform: translateY(0) !important;
+        background: rgba(0, 0, 0, 0.55) !important;
+        padding: 1rem 1rem 1.2rem !important;
+        backdrop-filter: blur(6px);
+    }
+
+    /* Reduce image height so content fits */
+    .project-image {
+        height: 170px !important;
+    }
+
+    /* Prevent overflow */
+    .project-card {
+        height: auto !important;
+    }
+
+    /* Make description readable */
+    .project-description {
+        font-size: 0.85rem !important;
+        line-height: 1.4 !important;
+        white-space: normal !important;
+    }
+
+    /* Move tags correctly */
+    .project-tag {
+        margin-top: 0.5rem;
+    }
+}
+
+/* Extra-small screens */
+@media (max-width: 420px) {
+    .project-info {
+        padding: 0.9rem !important;
+    }
+
+    .project-image {
+        height: 150px !important;
+    }
+}
+
+/* =====================================================
+   ⭐ PREMIUM CONTACT SECTION (White Minimal Theme)
+===================================================== */
+
+.contact {
+    padding: 5rem 2rem;
+    background: #fff;
+    color: #000;
+    text-align: center;
+}
+
+/* Title */
+.contact h2 {
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    letter-spacing: 0.02em;
+    margin-bottom: 2rem;
+    font-weight: 700;
+}
+
+/* Contact Form */
+.contact-form {
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Form Group */
+.form-group label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: #444;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+}
+
+/* Inputs */
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 1rem 1.2rem;
+    border: 1.5px solid #e0e0e0;
+    border-radius: 12px;
+    background: #f9f9f9;
+    font-size: 0.95rem;
+    transition: 0.3s ease;
+}
+
+/* On Focus */
+.form-group input:focus,
+.form-group textarea:focus {
+    background: #fff;
+    border-color: #000;
+    outline: none;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+}
+
+/* WhatsApp Button */
+.whatsapp-button {
+    background: #000;
+    color: #fff;
+    padding: 1rem 2rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    letter-spacing: 0.05em;
+    transition: 0.3s ease;
+}
+
+.whatsapp-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.2);
+}
+
+/* Confirmation Message */
+.confirmation-message {
+    font-size: 0.95rem;
+    margin-top: 1rem;
+    color: #2ecc71;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.confirmation-message.show {
+    opacity: 1;
+}
+
+/* Social Icons styling upgrade */
+.social-icons {
+    margin-top: 3rem;
+    display: flex;
+    justify-content: center;
+    gap: 1.4rem;
+}
+
+.social-icon {
+    width: 47px;
+    height: 47px;
+    border-radius: 50%;
+    border: 2px solid #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+    font-size: 1rem;
+}
+
+.social-icon:hover {
+    background: #000;
+    color: #fff;
+    transform: scale(1.12);
+}
+
+/* ==========================
+   📱 MOBILE OPTIMIZATION
+========================== */
+
+@media (max-width: 768px) {
+
+    .contact {
+        padding: 3rem 1.4rem;
+    }
+
+    .contact-form {
+        gap: 1.2rem;
+    }
+
+    .form-group input,
+    .form-group textarea {
+        padding: 0.9rem 1rem;
+        font-size: 0.9rem;
+    }
+
+    .whatsapp-button {
+        width: 100%;
+        font-size: 0.95rem;
+        padding: 0.9rem;
+    }
+}
+
+@media (max-width: 420px) {
+    .social-icons {
+        gap: 0.9rem;
+    }
+
+    .social-icon {
+        width: 42px;
+        height: 42px;
+    }
+}
+
+/* =====================================================
+   ⭐ PREMIUM GLASS NAVBAR
+===================================================== */
+
+.nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 1.2rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    backdrop-filter: blur(18px);
+    background: rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    z-index: 2000;
+}
+
+/* Logo */
+.nav-logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #fff;
+}
+
+/* Desktop Menu */
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 2.5rem;
+}
+
+.nav-links li a {
+    color: #fff;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 0.85rem;
+    position: relative;
+    transition: 0.3s ease;
+}
+
+/* Hover underline */
+.nav-links li a::after {
+    content: "";
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background: white;
+    transition: width 0.3s ease;
+}
+
+.nav-links li a:hover::after,
+.nav-links li a.active::after {
+    width: 100%;
+}
+
+/* Hide toggle for desktop */
+.nav-toggle {
+    display: none;
+    color: white;
+    font-size: 1.6rem;
+    cursor: pointer;
+}
+
+/* =====================================================
+   ⭐ MOBILE MENU
+===================================================== */
+/* Mobile Menu Styles */
+.mobile-menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 280px;
+    height: 100vh;
+    background: #111;
+    z-index: 10000;
+    transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border-left: 1px solid #222;
+    display: flex;
+    flex-direction: column;
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
+}
+
+.mobile-menu.active {
+    right: 0;
+}
+
+.mobile-menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    border-bottom: 1px solid #222;
+}
+
+.mobile-logo {
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    background: linear-gradient(135deg, #fff, #888);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.mobile-close {
+    background: none;
+    border: 1px solid #333;
+    color: #888;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.mobile-close:hover {
+    background: #fff;
+    color: #000;
+    border-color: #fff;
+}
+
+.mobile-menu-links {
+    flex: 1;
+    padding: 20px 0;
+}
+
+.mobile-link {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 24px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.1rem;
+    transition: all 0.2s;
+    border-left: 3px solid transparent;
+}
+
+.mobile-link i {
+    width: 24px;
+    font-size: 1.2rem;
+    color: #666;
+    transition: color 0.2s;
+}
+
+.mobile-link:hover {
+    background: #1a1a1a;
+    border-left-color: #fff;
+}
+
+.mobile-link:hover i {
+    color: #fff;
+}
+
+.mobile-menu-footer {
+    padding: 20px 24px;
+    border-top: 1px solid #222;
+    color: #666;
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+/* Overlay when menu is open */
+.menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(3px);
+    z-index: 9999;
+    display: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.menu-overlay.active {
+    display: block;
+    opacity: 1;
+}
+
+/* Navigation toggle button */
+.nav-toggle {
+    display: none;
+    cursor: pointer;
+    font-size: 1.5rem;
+    color: #fff;
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background 0.2s;
+}
+
+.nav-toggle:hover {
+    background: #1a1a1a;
+}
+
+/* Show mobile menu on small screens */
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+    }
+    
+    .nav-toggle {
+        display: flex;
+    }
+}
+/* show ONLY on mobile */
+@media (max-width: 768px) {
+  .nav-close-btn {
+    display: flex;
+  }
+}
+
+
+.mobile-menu.show {
+    right: 0;
+}
+
+.mobile-menu a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.2rem;
+    letter-spacing: 0.06em;
+    font-weight: 500;
+    border-bottom: 1px solid #333;
+    padding-bottom: 0.8rem;
+}
+
+/* =====================================================
+   📱 MOBILE NAV STYLING
+===================================================== */
+@media (max-width: 768px) {
+
+    .nav {
+        padding: 1rem 1.4rem;
+    }
+
+    .nav-links {
+        display: none; /* hide desktop menu */
+    }
+
+    .nav-toggle {
+        display: block; /* show menu icon */
+    }
+
+    .nav-logo {
+        font-size: 1.2rem;
+    }
+}
+
+
+/* ===========================================================
+   ⭐ PREMIUM GLASS CHATBOT — MODERN UI (2025 DESIGN)
+=========================================================== */
+
+/* Floating toggle button */
+.chatbot-toggle {
+    width: 60px;
+    height: 60px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 50%;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+    font-size: 1.4rem;
+    transition: 0.3s ease;
+}
+
+.chatbot-toggle:hover {
+    transform: scale(1.1);
+}
+
+
+
+
+
+/* ---- Main Chat Window ---- */
+.chatbot-container {
+    width: 330px;
+    max-height: 470px;
+    background: rgba(0, 0, 0, 0.55) !important;
+    backdrop-filter: blur(18px);
+    border-radius: 18px;
+    border: 1px solid rgba(255,255,255,0.15);
+    box-shadow: 0 15px 55px rgba(0,0,0,0.35);
+    animation: glassPop 0.35s ease forwards;
+    position: fixed;
+    bottom: 100px;
+    right: 30px;
+    display: none;
+}
+
+
+/* Window pop animation */
+@keyframes glassPop {
+    from { transform: translateY(20px) scale(0.95); opacity: 0; }
+    to   { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+
+/* ---- Header ---- */
+.chatbot-header {
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+    padding: 14px 15px;
+    font-size: 1rem;
+    letter-spacing: 0.04em;
+}
+
+
+/* ---- Messages ---- */
+.chatbot-messages {
+    padding: 14px;
+}
+
+/* Bot message (glass) */
+.bot-message {
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.18);
+    color: #fff;
+    padding: 10px 12px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    max-width: 80%;
+    animation: fadeUpChat 0.25s ease;
+}
+
+/* User message (black bubble) */
+.user-message {
+    background: #000;
+    color: #fff;
+    padding: 10px 12px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    align-self: flex-end;
+    max-width: 80%;
+    animation: fadeUpChat 0.25s ease;
+}
+
+/* Message animation */
+@keyframes fadeUpChat {
+    from { transform: translateY(6px); opacity: 0; }
+    to   { transform: translateY(0); opacity: 1; }
+}
+
+
+/* ---- Input Bar ---- */
+.chatbot-input {
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(14px);
+    padding: 10px;
+    border-top: 1px solid rgba(255,255,255,0.12);
+}
+
+/* Input field */
+.chatbot-input input {
+    background: rgba(0,0,0,0.4);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px;
+    padding: 0.7rem;
+    outline: none;
+}
+
+.chatbot-input input::placeholder {
+    color: #ccc;
+}
+
+/* Send button */
+.chatbot-input button {
+    background: #000;
+    color: #fff;
+    border-radius: 10px;
+    margin-left: 10px;
+    padding: 0.6rem 1rem;
+    transition: 0.3s ease;
+}
+
+.chatbot-input button:hover {
+    background: #333;
+}
+
+
+/* ---- Greeting Bubble ---- */
+.chatbot-greeting {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,0.15);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+    padding: 12px 16px;
+    border-radius: 14px;
+    font-size: 0.9rem;
+}
+
+
+/* MOBILE OPTIMIZATION */
+@media (max-width: 600px) {
+
+    .chatbot-container {
+        bottom: 90px;
+        right: 18px;
+        width: 88%;
+        max-height: 420px;
+    }
+
+    .chatbot-toggle {
+        bottom: 25px;
+        right: 20px;
+    }
+}
+
+/* ======================================================
+   ⭐ FIX: Chatbot visible on white background
+   Auto-switch to dark glass when white section is behind it
+====================================================== */
+
+body.light-bg .chatbot-container {
+    background: rgba(0,0,0,0.6) !important;
+    border: 1px solid rgba(255,255,255,0.2) !important;
+}
+
+body.light-bg .bot-message {
+    background: rgba(255,255,255,0.15) !important;
+    color: #fff !important;
+}
+
+body.light-bg .user-message {
+    background: rgba(0,0,0,0.9) !important;
+}
+
+/* Ensure input bar also visible */
+body.light-bg .chatbot-input {
+    background: rgba(0,0,0,0.5) !important;
+    border-top: 1px solid rgba(255,255,255,0.2) !important;
+}
+
+body.light-bg .chatbot-input input {
+    background: rgba(255,255,255,0.1) !important;
+    color: #fff !important;
+}
+
+body.light-bg .chatbot-input button {
+    background: #fff !important;
+    color: #000 !important;
+}
+
+body.light-bg .chatbot-toggle {
+    background: rgba(0,0,0,0.6) !important;
+    color: #fff !important;
+}
+
+.services-section{
+margin-top:120px;
+text-align:center;
+}
+
+.section-title{
+font-size:2rem;
+margin-bottom:40px;
+}
+
+.services-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:30px;
+}
+
+.service-card{
+background:#111;
+padding:24px;
+border-radius:16px;
+text-align:center;
+}
+
+.service-card img{
+width:100%;
+border-radius:10px;
+margin-bottom:14px;
+}
+
+.service-price{
+margin:10px 0;
+font-size:1.2rem;
+font-weight:600;
+}
+
+.service-card button{
+background:#fff;
+color:#000;
+padding:10px 18px;
+border:none;
+border-radius:999px;
+cursor:pointer;
+}
+
+.service-card button:hover{
+background:#e5e5e5;
+}
+
+
+.write-review-btn{
+margin-top:8px;
+background:#111;
+color:#fff;
+border:1px solid rgba(255,255,255,0.15);
+padding:6px 12px;
+border-radius:999px;
+font-size:0.8rem;
+cursor:pointer;
+}
+
+.write-review-btn:hover{
+background:#1a1a1a;
+}
+
+.hidden{
+display:none;
+}
+
+.read-desc{
+background:#111;
+color:#fff;
+border:1px solid rgba(255,255,255,0.15);
+padding:4px 10px;   /* smaller */
+border-radius:20px; /* smaller pill */
+font-size:0.7rem;   /* smaller text */
+cursor:pointer;
+margin-bottom:6px;
+}
+
+.read-desc:hover{
+background:#1a1a1a;
+}
+
+/* SERVICES GRID */
+.services-grid{
+display:grid;
+grid-template-columns:repeat(5,1fr);
+gap:24px;
+}
+
+/* TABLET */
+@media (max-width:1000px){
+.services-grid{
+grid-template-columns:repeat(4,1fr);
+}
+}
+
+/* MOBILE */
+@media (max-width:700px){
+.services-grid{
+grid-template-columns:repeat(3,1fr);
+gap:14px;
+}
+}
+
+
+@media (max-width:700px){
+
+.service-card{
+padding:14px;
+}
+
+.service-card img{
+width:100%;
+height:auto;
+}
+
+.service-card h3{
+font-size:0.85rem;
+}
+
+.service-price{
+font-size:0.85rem;
+}
+
+.service-card button{
+font-size:0.7rem;
+padding:4px 8px;
+}
+
+
+
+}
+
+
+.modal{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.7);
+display:flex;
+align-items:center;
+justify-content:center;
+z-index:999;
+}
+
+.modal-box{
+background:#111;
+padding:30px;
+border-radius:16px;
+width:420px;
+color:#fff;
+}
+
+.modal-box input,
+.modal-box textarea{
+width:100%;
+background:#000;
+border:1px solid #222;
+color:#fff;
+padding:10px;
+margin-bottom:12px;
+border-radius:8px;
+}
+
+.modal-box button{
+background:#fff;
+color:#000;
+padding:10px 16px;
+border-radius:20px;
+border:none;
+cursor:pointer;
+}
+
+.hidden{
+display:none;
+}
+
+
+.cart-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.cart-modal:not(.hidden) {
+    opacity: 1;
+}
+
+.cart-modal.hidden {
+    display: flex;
+    pointer-events: none;
+    opacity: 0;
+}
+
+.cart-container {
+    width: 480px;
+    max-width: 90%;
+    max-height: 85vh;
+    background: #111;
+    border-radius: 24px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    border: 1px solid #222;
+    display: flex;
+    flex-direction: column;
+    transform: scale(0.95);
+    transition: transform 0.3s ease;
+}
+
+.cart-modal:not(.hidden) .cart-container {
+    transform: scale(1);
+}
+
+/* Cart Header */
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px;
+    border-bottom: 1px solid #222;
+}
+
+.cart-title {
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 500;
+    margin: 0;
+    letter-spacing: -0.5px;
+}
+
+.cart-close-btn {
+    background: none;
+    border: none;
+    color: #888;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.cart-close-btn:hover {
+    background: #222;
+    color: #fff;
+}
+
+/* Cart Items Wrapper */
+.cart-items-wrapper {
+    flex: 1;
+    overflow-y: auto;
+    max-height: 400px;
+    padding: 0 24px;
+}
+
+.cart-items {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 20px 0;
+}
+
+/* Cart Item */
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    background: #1a1a1a;
+    border-radius: 16px;
+    border: 1px solid #222;
+    transition: all 0.2s ease;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.cart-item:hover {
+    border-color: #333;
+    background: #1e1e1e;
+}
+
+.cart-item-info {
+    flex: 1;
+}
+
+.cart-item-title {
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: 4px;
+}
+
+.cart-item-price {
+    color: #888;
+    font-size: 0.9rem;
+    font-weight: 400;
+}
+
+.cart-item-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.cart-item-quantity {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #222;
+    border-radius: 30px;
+    padding: 4px;
+}
+
+.quantity-btn {
+    background: none;
+    border: none;
+    color: #fff;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    transition: all 0.2s ease;
+}
+
+.quantity-btn:hover {
+    background: #333;
+}
+
+.quantity-value {
+    color: #fff;
+    font-size: 0.9rem;
+    min-width: 20px;
+    text-align: center;
+}
+
+.cart-remove-btn {
+    background: none;
+    border: none;
+    color: #ff6b6b;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.cart-remove-btn:hover {
+    background: rgba(255, 107, 107, 0.1);
+    transform: scale(1.1);
+}
+
+/* Empty Cart State */
+.empty-cart {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 24px;
+    text-align: center;
+}
+
+.empty-cart svg {
+    margin-bottom: 20px;
+    opacity: 0.5;
+}
+
+.empty-cart p {
+    color: #888;
+    font-size: 1.1rem;
+    margin-bottom: 24px;
+}
+
+.continue-shopping-btn {
+    background: #fff;
+    color: #000;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.continue-shopping-btn:hover {
+    background: #e0e0e0;
+    transform: translateY(-2px);
+}
+
+/* Cart Footer */
+.cart-footer {
+    padding: 24px;
+    border-top: 1px solid #222;
+    background: #111;
+    border-radius: 0 0 24px 24px;
+}
+
+.cart-subtotal {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+
+.cart-subtotal-amount {
+    color: #fff;
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+.shipping-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #888;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+    padding: 12px;
+    background: #1a1a1a;
+    border-radius: 12px;
+}
+
+.cart-action-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.btn-checkout {
+    background: #fff;
+    color: #000;
+    border: none;
+    padding: 16px;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+}
+
+.btn-checkout:hover {
+    background: #e0e0e0;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px -10px rgba(255, 255, 255, 0.2);
+}
+
+.btn-checkout:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn-continue {
+    background: none;
+    color: #fff;
+    border: 1px solid #333;
+    padding: 16px;
+    border-radius: 30px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-continue:hover {
+    background: #1a1a1a;
+    border-color: #444;
+}
+
+/* Toast Notification */
+.toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10000;
+    animation: slideUpToast 0.3s ease;
+}
+
+.toast.hidden {
+    display: none;
+}
+
+.toast-content {
+    background: #fff;
+    color: #000;
+    padding: 12px 24px;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    font-weight: 500;
+}
+
+@keyframes slideUpToast {
+    from {
+        opacity: 0;
+        transform: translate(-50%, 20px);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+/* Scrollbar Styling */
+.cart-items-wrapper::-webkit-scrollbar {
+    width: 6px;
+}
+
+.cart-items-wrapper::-webkit-scrollbar-track {
+    background: #1a1a1a;
+    border-radius: 10px;
+}
+
+.cart-items-wrapper::-webkit-scrollbar-thumb {
+    background: #333;
+    border-radius: 10px;
+}
+
+.cart-items-wrapper::-webkit-scrollbar-thumb:hover {
+    background: #444;
+}
+
+/* Hidden Class */
+.hidden {
+    display: none !important;
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+    .cart-container {
+        max-height: 90vh;
+        border-radius: 20px;
+    }
+    
+    .cart-header {
+        padding: 20px;
+    }
+    
+    .cart-items-wrapper {
+        padding: 0 20px;
+    }
+    
+    .cart-footer {
+        padding: 20px;
+    }
+    
+    .cart-item {
+        padding: 12px;
+    }
+    
+    .cart-item-title {
+        font-size: 0.95rem;
+    }
+}
+
+/* Add this to your existing CSS */
+.services-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.service-card {
+    background: #111;
+    border-radius: 16px;
+    padding: 24px;
+    border: 1px solid #222;
+    transition: all 0.3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-4px);
+    border-color: #333;
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+}
+
+.service-card h3 {
+    color: #fff;
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+}
+
+.service-card p {
+    color: #888;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.service-price {
+    color: #fff;
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+.add-cart-btn {
+    background: #fff;
+    color: #000;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.add-cart-btn:hover {
+    background: #e0e0e0;
+    transform: scale(1.05);
+}
+
+/* Add to your existing CSS */
+.remove-confirm {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10001;
+    animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.remove-confirm-content {
+    background: #111;
+    border: 1px solid #333;
+    border-radius: 20px;
+    padding: 30px;
+    max-width: 320px;
+    text-align: center;
+    animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.remove-confirm-content p {
+    color: #fff;
+    font-size: 1.1rem;
+    margin-bottom: 24px;
+    line-height: 1.5;
+}
+
+.remove-confirm-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+.remove-confirm-actions button {
+    padding: 10px 20px;
+    border-radius: 30px;
+    border: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    flex: 1;
+}
+
+.confirm-yes {
+    background: #ff4444;
+    color: #fff;
+}
+
+.confirm-yes:hover {
+    background: #ff6666;
+    transform: translateY(-2px);
+}
+
+.confirm-no {
+    background: #222;
+    color: #fff;
+    border: 1px solid #333 !important;
+}
+
+.confirm-no:hover {
+    background: #333;
+}
+
+/* Cart remove button styling */
+.cart-remove-btn {
+    background: rgba(255, 68, 68, 0.1);
+    border: none;
+    color: #ff4444;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-left: 8px;
+}
+
+.cart-remove-btn:hover {
+    background: rgba(255, 68, 68, 0.2);
+    transform: scale(1.1);
+}
+
+.cart-remove-btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* Optional: Add a clear cart button in the header */
+.clear-cart-btn {
+    background: none;
+    border: 1px solid #333;
+    color: #888;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-left: auto;
+}
+
+.clear-cart-btn:hover {
+    background: #222;
+    color: #ff4444;
+    border-color: #ff4444;
+}
+
+
+
+/* Details Modal Styles */
+.details-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.details-modal:not(.hidden) {
+    opacity: 1;
+}
+
+.details-modal.hidden {
+    display: flex;
+    pointer-events: none;
+    opacity: 0;
+}
+
+.details-container {
+    width: 600px;
+    max-width: 95%;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #111;
+    border-radius: 24px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    border: 1px solid #222;
+    transform: scale(0.95);
+    transition: transform 0.3s ease;
+}
+
+.details-modal:not(.hidden) .details-container {
+    transform: scale(1);
+}
+
+/* Details Header */
+.details-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px;
+    border-bottom: 1px solid #222;
+    position: sticky;
+    top: 0;
+    background: #111;
+    border-radius: 24px 24px 0 0;
+    z-index: 10;
+}
+
+.details-title {
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 500;
+    margin: 0;
+    letter-spacing: -0.5px;
+}
+
+.details-close-btn {
+    background: none;
+    border: none;
+    color: #888;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.details-close-btn:hover {
+    background: #222;
+    color: #fff;
+}
+
+/* Progress Steps */
+.progress-steps {
+    display: flex;
+    align-items: center;
+    padding: 20px 24px;
+    background: #0a0a0a;
+    border-bottom: 1px solid #222;
+}
+
+.progress-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+.step-number {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #222;
+    color: #888;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 4px;
+    transition: all 0.3s ease;
+}
+
+.step-label {
+    font-size: 0.8rem;
+    color: #888;
+}
+
+.progress-step.completed .step-number {
+    background: #00c853;
+    color: #fff;
+}
+
+.progress-step.active .step-number {
+    background: #fff;
+    color: #000;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+}
+
+.progress-step.active .step-label {
+    color: #fff;
+}
+
+.progress-line {
+    flex: 1;
+    height: 2px;
+    background: #222;
+    margin: 0 10px;
+    margin-bottom: 20px;
+}
+
+/* Order Summary */
+.order-summary {
+    margin: 20px 24px;
+    padding: 20px;
+    background: #0a0a0a;
+    border-radius: 16px;
+    border: 1px solid #222;
+}
+
+.order-summary h4 {
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.order-summary h4::before {
+    content: '';
+    width: 3px;
+    height: 16px;
+    background: #fff;
+    border-radius: 3px;
+}
+
+.order-items {
+    max-height: 150px;
+    overflow-y: auto;
+    margin-bottom: 15px;
+    padding-right: 10px;
+}
+
+.order-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #222;
+    font-size: 0.9rem;
+}
+
+.order-item:last-child {
+    border-bottom: none;
+}
+
+.order-item-title {
+    color: #fff;
+}
+
+.order-item-price {
+    color: #888;
+}
+
+.order-item-quantity {
+    color: #666;
+    font-size: 0.8rem;
+    margin-left: 8px;
+}
+
+.order-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 15px;
+    border-top: 2px solid #222;
+    color: #fff;
+    font-weight: 600;
+}
+
+.total-amount {
+    color: #fff;
+    font-size: 1.2rem;
+}
+
+/* Form Styles */
+.details-form {
+    padding: 0 24px 24px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.form-group label .required {
+    color: #ff4444;
+    margin-left: 4px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    background: #000;
+    border: 1px solid #222;
+    color: #fff;
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+    font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #444;
+    background: #0a0a0a;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.05);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #444;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+/* Form Actions */
+.form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.btn-secondary {
+    flex: 1;
+    background: none;
+    border: 1px solid #333;
+    color: #fff;
+    padding: 14px;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+    background: #1a1a1a;
+    border-color: #444;
+    transform: translateY(-2px);
+}
+
+.btn-primary {
+    flex: 2;
+    background: #fff;
+    color: #000;
+    border: none;
+    padding: 14px;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+    background: #e0e0e0;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px -10px rgba(255, 255, 255, 0.2);
+}
+
+/* Save Draft */
+.save-draft {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.btn-draft {
+    background: none;
+    border: none;
+    color: #666;
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: 30px;
+    transition: all 0.2s ease;
+}
+
+.btn-draft:hover {
+    color: #888;
+    background: #1a1a1a;
+}
+
+/* Scrollbar */
+.details-container::-webkit-scrollbar {
+    width: 6px;
+}
+
+.details-container::-webkit-scrollbar-track {
+    background: #1a1a1a;
+}
+
+.details-container::-webkit-scrollbar-thumb {
+    background: #333;
+    border-radius: 10px;
+}
+
+.details-container::-webkit-scrollbar-thumb:hover {
+    background: #444;
+}
+
+/* Hidden Class */
+.hidden {
+    display: none !important;
+}
+
+.form-groupw{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+}
+
+/* Label */
+.form-groupw label{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:.85rem;
+    font-weight:500;
+    margin-bottom:.5rem;
+    text-transform:uppercase;
+    letter-spacing:.05em;
+    color:#666;
+}
+
+/* Inputs */
+.form-groupw input,
+.form-groupw textarea{
+    width:100%;
+    padding:.75rem 1rem;
+    background:#f5f5f5;
+    border:1px solid #ddd;
+    font-family:'Inter',sans-serif;
+    font-size:.95rem;
+    transition:.3s;
+    resize:none;
+}
+
+/* Focus */
+.form-groupw input:focus,
+.form-groupw textarea:focus{
+    outline:none;
+    background:#fff;
+    border-color:#000;
+}
+
+/* Textarea height */
+.form-groupw textarea{
+    min-height:120px;
+}
+
+
+/* Second style */
+.form-groupw label{
+    font-size:0.75rem;
+    font-weight:600;
+    letter-spacing:0.1em;
+    color:#444;
+    text-transform:uppercase;
+    margin-bottom:0.4rem;
+}
+
+.form-groupw input,
+.form-groupw textarea{
+    width:100%;
+    padding:1rem 1.2rem;
+    border:1.5px solid #e0e0e0;
+    border-radius:12px;
+    background:#f9f9f9;
+    font-size:0.95rem;
+    transition:0.3s ease;
+}
+
+.form-groupw input:focus,
+.form-groupw textarea:focus{
+    background:#fff;
+    border-color:#000;
+    outline:none;
+    box-shadow:0 8px 18px rgba(0,0,0,0.08);
+}
+
+/* Floating Cart Icon - Always Visible */
+.floating-cart {
+    position: fixed;
+    left: 30px;
+    bottom: 30px;
+    z-index: 9998;
+    cursor: pointer;
+    display: flex !important; /* Force display */
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+    opacity: 1 !important; /* Force visibility */
+    visibility: visible !important; /* Force visibility */
+}
+
+.cart-icon {
+    width: 60px;
+    height: 60px;
+    background: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.3);
+    position: relative;
+    transition: all 0.3s ease;
+    border: 2px solid #fff;
+}
+
+.floating-cart:hover .cart-icon {
+    transform: scale(1.1);
+    box-shadow: 0 15px 40px -5px rgba(255, 255, 255, 0.4);
+}
+
+.cart-icon svg {
+    width: 28px;
+    height: 28px;
+    color: #000;
+    stroke: #000;
+}
+
+.cart-count {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: #000;
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 600;
+    min-width: 22px;
+    height: 22px;
+    border-radius: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 5px;
+    border: 2px solid #fff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.cart-tooltip {
+    background: #fff;
+    color: #000;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+    pointer-events: none;
+    white-space: nowrap;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    border: 1px solid #eee;
+}
+
+.floating-cart:hover .cart-tooltip {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Animation for cart count update */
+@keyframes countPop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}
+
+.cart-count.update {
+    animation: countPop 0.3s ease;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+    .floating-cart {
+        left: 20px;
+        bottom: 20px;
+    }
+    
+    .cart-icon {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .cart-icon svg {
+        width: 24px;
+        height: 24px;
+    }
+    
+    .cart-tooltip {
+        display: none;
+    }
+}
+
+/* Make sure no hidden class is affecting it */
+.hidden {
+    display: none !important;
+}
+
+/* If you have any other styles that might hide it, override them */
+body .floating-cart {
+    display: flex !important;
+}
+
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Preloader -->
+    
+
+
+
+<!-- NAVIGATION -->
+<nav class="nav dark">
+    <div class="nav-logo">VANSH</div>
+
+    <ul class="nav-links">
+        <li><a href="https://localhost/index/index.php#about">About</a></li>
+        <li><a href="https://localhost/index/index.php#work">Work</a></li>
+        <li><a href="https://localhost/index/index.php#services">Services</a></li>
+        <li><a href="https://localhost/index/index.php#contact">Contact</a></li>
+    </ul>
+
+    <!-- Mobile Menu Icon -->
+    <div class="nav-toggle" id="navToggle">
+        <i class="fas fa-bars"></i>
+    </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu-header">
+        <div class="mobile-logo">VANSH</div>
+        <button class="mobile-close" id="mobileClose">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+    <div class="mobile-menu-links">
+        <a href="https://localhost/index/index.php#about" class="mobile-link">
+            <i class="fas fa-user"></i>
+            <span>About</span>
+        </a>
+        <a href="https://localhost/index/index.php#work" class="mobile-link">
+            <i class="fas fa-briefcase"></i>
+            <span>Work</span>
+        </a>
+        <a href="https://localhost/index/index.php#services" class="mobile-link">
+            <i class="fas fa-cog"></i>
+            <span>Services</span>
+        </a>
+        <a href="https://localhost/index/index.php#contact" class="mobile-link">
+            <i class="fas fa-envelope"></i>
+            <span>Contact</span>
+        </a>
+    </div>
+    <div class="mobile-menu-footer">
+        <p>© 2026 VANSH</p>
+    </div>
+</div>
+
+
+<section class="hero" data-theme="dark" id="hero">
+
+    <!-- GLASSMORPHISM CARD -->
+    <div class="glass-hero">
+        
+        <!-- Text Block -->
+        <div class="hero-seq move-up" id="heroSeq">
+            <div class="hero-line-top showTop" id="heroTop">Crafting Clean &amp; Modern Web Experiences</div>
+            <div class="hero-line-main showMain" id="heroMain">Web Designer &amp; Front-End Developer</div>
+        </div>
+
+        <!-- Photo (Glass Frame) -->
+        <div class="hero-photo reveal" id="heroPhoto">
+            <img src="https://localhost/index/assets/img/websiteimg/hero.jpg" alt="Vansh">
+            <div class="hero-name-overlay reveal" id="heroNameOverlay">VANSH</div>
+        </div>
+
+        <!-- Buttons -->
+<div class="hero-buttons">
+    <a href="https://localhost/index/index.php#work" class="hero-btn primary">View My Work</a>
+
+    <a href="https://localhost/index/resume.pdf" download="" class="hero-btn secondary">
+        Download CV
+    </a>
+
+    <a href="https://localhost/index/index.php#contact" class="hero-btn secondary">Hire Me</a>
+</div>
+    </div>
+
+    <div class="scanning-line"></div>
+</section>
+
+
+
+    <!-- SKILLS (black & white circular) -->
+    <section class="skills" id="skills">
+        <h2>My Skills</h2>
+        <div class="skills-grid">
+            <div class="skill-circle" data-percentage="90">
+                <svg viewBox="0 0 120 120">
+                    <circle class="bg" cx="60" cy="60" r="54"></circle>
+                    <circle class="progress" cx="60" cy="60" r="54" style="stroke-dasharray: 339.292px; stroke-dashoffset: 33.9292px; transition: stroke-dashoffset 1.8s;"></circle>
+                </svg>
+                <div class="skill-inner">
+                    <h4>HTML&amp;CSS</h4>
+                    <span class="percent">90%</span>
+                </div>
+            </div>
+
+            <div class="skill-circle" data-percentage="85">
+                <svg viewBox="0 0 120 120">
+                    <circle class="bg" cx="60" cy="60" r="54"></circle>
+                    <circle class="progress" cx="60" cy="60" r="54" style="stroke-dasharray: 339.292px; stroke-dashoffset: 50.8938px; transition: stroke-dashoffset 1.8s;"></circle>
+                </svg>
+                <div class="skill-inner">
+                    <h4>HTML5&amp;CSS3</h4>
+                    <span class="percent">85%</span>
+                </div>
+            </div>
+
+            <div class="skill-circle" data-percentage="80">
+                <svg viewBox="0 0 120 120">
+                    <circle class="bg" cx="60" cy="60" r="54"></circle>
+                    <circle class="progress" cx="60" cy="60" r="54" style="stroke-dasharray: 339.292px; stroke-dashoffset: 67.8584px; transition: stroke-dashoffset 1.8s;"></circle>
+                </svg>
+                <div class="skill-inner">
+                    <h4>JAVASCRIPT</h4>
+                    <span class="percent">80%</span>
+                </div>
+            </div>
+
+            <div class="skill-circle" data-percentage="75">
+                <svg viewBox="0 0 120 120">
+                    <circle class="bg" cx="60" cy="60" r="54"></circle>
+                    <circle class="progress" cx="60" cy="60" r="54" style="stroke-dasharray: 339.292px; stroke-dashoffset: 84.823px; transition: stroke-dashoffset 1.8s;"></circle>
+                </svg>
+                <div class="skill-inner">
+                    <h4>JQUERY</h4>
+                    <span class="percent">75%</span>
+                </div>
+            </div>
+
+            <div class="skill-circle" data-percentage="88">
+                <svg viewBox="0 0 120 120">
+                    <circle class="bg" cx="60" cy="60" r="54"></circle>
+                    <circle class="progress" cx="60" cy="60" r="54" style="stroke-dasharray: 339.292px; stroke-dashoffset: 40.715px; transition: stroke-dashoffset 1.8s;"></circle>
+                </svg>
+                <div class="skill-inner">
+                    <h4>BOOTSTRAP</h4>
+                    <span class="percent">88%</span>
+                </div>
+            </div>
+        
+
+        <div class="skill-circle" data-percentage="65">
+    <svg viewBox="0 0 120 120">
+        <circle class="bg" cx="60" cy="60" r="54"></circle>
+        <circle class="progress" cx="60" cy="60" r="54" style="stroke-dasharray: 339.292px; stroke-dashoffset: 118.752px; transition: stroke-dashoffset 1.8s;"></circle>
+    </svg>
+    <div class="skill-inner">
+        <h4>PHP</h4>
+        <span class="percent">65%</span>
+    </div>
+</div>
+
+<div class="skill-circle" data-percentage="60">
+    <svg viewBox="0 0 120 120">
+        <circle class="bg" cx="60" cy="60" r="54"></circle>
+        <circle class="progress" cx="60" cy="60" r="54" style="stroke-dasharray: 339.292px; stroke-dashoffset: 135.717px; transition: stroke-dashoffset 1.8s;"></circle>
+    </svg>
+    <div class="skill-inner">
+        <h4>MySQL</h4>
+        <span class="percent">60%</span>
+    </div>
+</div>
+</div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="about" data-theme="light" id="about">
+        <div class="about-left">
+            <div class="about-image">
+                <img src="https://localhost/index/assets/img/websiteimg/about.jpg" alt="Vansh portrait">
+            </div>
+        </div>
+
+        <div class="about-right">
+            <div class="about-paper">
+                <div class="pencil-animation">
+                    <img src="./index_files/1632670.png" alt="Pencil" class="pencil" style="opacity: 0; transform: translate(45.332px, 12.5977px) rotate(-8deg);">
+                    <p id="handwriting-text">Hi, I'm Vansh 👋
+I’m a creative web designer and developer passionate about
+crafting clean, modern, and meaningful digital experiences.
+I blend design and code to build websites that speak, move,
+and inspire.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- PROJECTS -->
+    <section class="projects" data-theme="dark" id="work">
+        <div class="projects-header">
+            <h2>Featured Work</h2>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="web">Web</button>
+                <button class="filter-btn" data-filter="design">Design</button>
+                <button class="filter-btn" data-filter="code">Code</button>
+            </div>
+        </div>
+
+
+<div class="projects-grid">
+
+
+</div>
+    </section>
+
+    
+<section class="services-section" id="services">
+
+<h2 class="section-title">Services</h2>
+
+<div class="services-grid">
+
+
+</div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" data-theme="light" id="contact">
+    <h2>Let's Create Something Timeless</h2>
+
+    <form class="contact-form" id="contactForm">
+
+        <div class="form-groupw">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your name" required="">
+        </div>
+
+        <div class="form-groupw">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="your@email.com" required="">
+        </div>
+
+        <div class="form-groupw">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Your message here..." required=""></textarea>
+        </div>
+
+        <button type="button" class="whatsapp-button" onclick="sendWhatsApp()">Send via WhatsApp</button>
+
+    </form>
+
+    <div class="confirmation-message" id="confirmationMessage">
+        Message ready in WhatsApp ✅
+    </div>
+
+    <div class="social-icons">
+
+        <a href="https://www.instagram.com/2vansh80?igsh=bHYyeW1xbjI5emU" target="_blank" class="social-icon" title="Instagram" style="text-decoration:none;">
+        <i class="fab fa-instagram"></i>
+        </a>
+
+        <a href="https://github.com/elitevansh2005" class="social-icon" target="_blank" title="GitHub" style="text-decoration:none;">
+        <i class="fab fa-github"></i>
+        </a>
+
+        <a href="https://www.linkedin.com/in/vansh-chaudhari-0b4a9620a" class="social-icon" target="_blank" title="LinkedIn" style="text-decoration:none;">
+        <i class="fab fa-linkedin"></i>
+        </a>
+
+        <a href="https://wa.me/919662190718" class="social-icon" target="_blank" title="WhatsApp" style="text-decoration:none;">
+        <i class="fab fa-whatsapp"></i>
+        </a>
+
+    </div>
+</section>
+
+    <footer>
+        <p>© 2025 Vansh — Crafted with Code &amp; Coffee ☕</p>
+    </footer>
+    <div class="scroll-to-top" id="scrollToTop">↑</div>
+
+
+    <!-- CHATBOT -->
+    <div class="chatbot-container" id="chatbot">
+        <div class="chatbot-header">
+            <span>💬 Vansh Assistant</span>
+            <button id="chatbotClose">×</button>
+        </div>
+        <div class="chatbot-messages" id="chatbotMessages">
+            <div class="bot-message">Hey there! 👋<br>I'm Vansh's assistant. How can I help you today?</div>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="chatInput" placeholder="Type your message...">
+            <button id="sendBtn">Send</button>
+        </div>
+    </div>
+
+    <!-- Chatbot Toggle Button -->
+    <div class="chatbot-toggle" id="chatbotToggle">💬</div>
+
+    <div id="chatbotGreeting" class="chatbot-greeting">
+    👋 Hello! How can I help you?
+</div>
+
+<div id="reviewsModal" class="reviews-modal hidden">
+  <div class="reviews-box">
+
+    <button class="close-modal" onclick="closeReviews()">×</button>
+
+    <div class="reviews-header">
+      <h3 id="modalProjectTitle">Project Reviews</h3>
+    </div>
+
+    <div id="modalReviewsList"></div>
+
+  </div>
+</div>
+
+<!-- PROJECT DETAILS MODAL -->
+<div id="detailsModal" class="details-modal hidden">
+    <div class="details-container">
+        <!-- Modal Header -->
+        <div class="details-header">
+            <h2 class="details-title">Project Details</h2>
+            <button onclick="closeDetailsModal()" class="details-close-btn" aria-label="Close">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Progress Steps -->
+        <div class="progress-steps">
+            <div class="progress-step completed">
+                <span class="step-number">1</span>
+                <span class="step-label">Cart</span>
+            </div>
+            <div class="progress-line"></div>
+            <div class="progress-step active">
+                <span class="step-number">2</span>
+                <span class="step-label">Details</span>
+            </div>
+            <div class="progress-line"></div>
+            <div class="progress-step">
+                <span class="step-number">3</span>
+                <span class="step-label">Payment</span>
+            </div>
+        </div>
+
+        <!-- Order Summary -->
+        <div class="order-summary">
+            <h4>Selected Services</h4>
+            <div id="orderItems" class="order-items">
+                <!-- Items will be loaded here -->
+            </div>
+            <div class="order-total">
+                <span>Total Amount:</span>
+                <span class="total-amount">₹<span id="orderTotal">0</span></span>
+            </div>
+        </div>
+
+        <!-- Details Form - UPDATED with phone and email fields -->
+        <form id="projectDetailsForm" class="details-form">
+            <input type="hidden" name="cart_data" id="cartData" value="">
+            
+            <div class="form-group">
+                <label for="name">Full Name <span class="required">*</span></label>
+                <input type="text" id="name" name="name" placeholder="Enter your full name" required="">
+            </div>
+
+            <!-- NEW: Primary Phone Number -->
+            <div class="form-group">
+                <label for="phone1">Phone Number <span class="required">*</span></label>
+                <input type="tel" id="phone1" name="phone1" placeholder="e.g., 9876543210" required="" pattern="[0-9]{10}" title="Please enter a valid 10-digit mobile number">
+            </div>
+
+            <!-- NEW: Secondary Phone Number (Optional) -->
+            <div class="form-group">
+                <label for="phone2">Alternate Phone Number <span class="optional">(optional)</span></label>
+                <input type="tel" id="phone2" name="phone2" placeholder="e.g., 9876543211" pattern="[0-9]{10}" title="Please enter a valid 10-digit mobile number">
+            </div>
+
+            <!-- NEW: Email Address -->
+            <div class="form-group">
+                <label for="email">Email Address <span class="required">*</span></label>
+                <input type="email" id="email" name="email" placeholder="your@email.com" required="">
+            </div>
+
+            <div class="form-group">
+                <label for="business">Business Name</label>
+                <input type="text" id="business" name="business" placeholder="Enter your business name (optional)">
+            </div>
+
+            <div class="form-group">
+                <label for="years">Business Experience</label>
+                <textarea id="years" name="years" placeholder="How long have you been in this business?" rows="2"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="about_business">About Your Business</label>
+                <textarea id="about_business" name="about_business" placeholder="Tell us about your business, your products/services, and your target audience" rows="3"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="portfolio">Portfolio / Experience</label>
+                <textarea id="portfolio" name="portfolio" placeholder="Share your work, past projects, or relevant experience" rows="3"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="about_you">About Yourself</label>
+                <textarea id="about_you" name="about_you" placeholder="Tell us a bit about yourself, your role, and your goals" rows="3"></textarea>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="form-actions">
+                <button type="button" onclick="goBackToCart()" class="btn-secondary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 12H5M12 19l-7-7 7-7"></path>
+                    </svg>
+                    Back to Cart
+                </button>
+                
+                <button type="button" onclick="submitProjectDetails()" class="btn-primary">
+                    <span>Save &amp; Continue</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Save Draft -->
+            <div class="save-draft">
+                <button type="button" onclick="saveAsDraft()" class="btn-draft">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"></path>
+                        <path d="M17 21v-4H7v4M12 7v6M9 10h6"></path>
+                    </svg>
+                    Save as Draft
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="serviceDescModal" class="reviews-modal hidden">
+
+<div class="reviews-box">
+
+<button class="close-modal" onclick="closeServiceDesc()">×</button>
+
+<h3 id="serviceDescTitle"></h3>
+
+<p id="serviceDescText"></p>
+
+</div>
+
+</div>
+<!-- CART MODAL -->
+<!-- PROFESSIONAL CART MODAL -->
+<div id="cartModal" class="cart-modal hidden">
+    <div class="cart-container">
+        <!-- Header -->
+<!-- Cart Header with Clear Cart button -->
+<div class="cart-header">
+    <h2 class="cart-title">Shopping Cart</h2>
+    <div style="display: flex; gap: 8px;">
+        <button onclick="cartManager.clearCart()" class="clear-cart-btn" id="clearCartBtn">
+            Clear Cart
+        </button>
+        <button onclick="closeCart()" class="cart-close-btn" aria-label="Close cart">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round"></path>
+            </svg>
+        </button>
+    </div>
+</div>
+
+        <!-- Cart Items Wrapper -->
+        <div class="cart-items-wrapper">
+            <div id="cartItems" class="cart-items"></div>
+        </div>
+
+        <!-- Empty Cart State (Hidden by default, shown via JavaScript) -->
+        <div id="emptyCartState" class="empty-cart">
+            <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="1.5">
+                <circle cx="9" cy="21" r="1"></circle>
+                <circle cx="20" cy="21" r="1"></circle>
+                <path d="M1 1h4l2.5 13h13L23 5H6"></path>
+            </svg>
+            <p>Your cart is empty</p>
+            <button onclick="closeCart()" class="continue-shopping-btn">Continue Shopping</button>
+        </div>
+
+        <!-- Cart Footer (Visible by default, hidden via JavaScript when empty) -->
+        <div class="cart-footer" style="display: none;">
+            <div class="cart-subtotal">
+                <span>Subtotal</span>
+                <span class="cart-subtotal-amount">₹<span id="cartTotal">0</span></span>
+            </div>
+            <div class="shipping-info">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M12 6v6l4 2"></path>
+                </svg>
+                <span>Shipping calculated at checkout</span>
+            </div>
+            <div class="cart-action-buttons">
+                <button onclick="openDetails()" class="btn-checkout" id="checkoutBtn" disabled="">
+                    <span>Proceed to Checkout</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"></path>
+                    </svg>
+                </button>
+                <button onclick="closeCart()" class="btn-continue">Continue Shopping</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Toast Notification -->
+<div id="toast" class="toast hidden">
+    <div class="toast-content">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2">
+            <path d="M20 6L9 17l-5-5" stroke-linecap="round"></path>
+        </svg>
+        <span id="toastMessage">Item added to cart!</span>
+    </div>
+</div>
+
+<!-- Project Details -->
+
+<!-- ENHANCED PROJECT DETAILS MODAL -->
+<div id="detailsModal" class="details-modal hidden">
+    <div class="details-container">
+        <!-- Modal Header -->
+        <div class="details-header">
+            <h2 class="details-title">Project Details</h2>
+            <button onclick="closeDetails()" class="details-close-btn" aria-label="Close">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Progress Steps -->
+        <div class="progress-steps">
+            <div class="progress-step completed">
+                <span class="step-number">1</span>
+                <span class="step-label">Cart</span>
+            </div>
+            <div class="progress-line"></div>
+            <div class="progress-step active">
+                <span class="step-number">2</span>
+                <span class="step-label">Details</span>
+            </div>
+            <div class="progress-line"></div>
+            <div class="progress-step">
+                <span class="step-number">3</span>
+                <span class="step-label">Payment</span>
+            </div>
+        </div>
+
+        <!-- Order Summary (shows items from cart) -->
+        <div class="order-summary">
+            <h4>Order Summary</h4>
+            <div id="orderItems" class="order-items">
+                <!-- Cart items will be displayed here -->
+            </div>
+            <div class="order-total">
+                <span>Total Amount:</span>
+                <span class="total-amount">₹<span id="orderTotal">0</span></span>
+            </div>
+        </div>
+
+        <!-- Details Form -->
+        <form id="projectDetailsForm" class="details-form" action="https://localhost/index/api/place-order.php" method="POST">
+            <!-- Hidden input to pass cart data -->
+            <input type="hidden" name="cart_data" id="cartData" value="">
+            
+            <div class="form-group">
+                <label for="name">Full Name <span class="required">*</span></label>
+                <input type="text" id="name" name="name" placeholder="Enter your full name" required="">
+            </div>
+
+            <div class="form-group">
+                <label for="business">Business Name</label>
+                <input type="text" id="business" name="business" placeholder="Enter your business name (optional)">
+            </div>
+
+            <div class="form-group">
+                <label for="years">Business Experience</label>
+                <textarea id="years" name="years" placeholder="How long have you been in this business?" rows="2"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="about_business">About Your Business</label>
+                <textarea id="about_business" name="about_business" placeholder="Tell us about your business, your products/services, and your target audience" rows="3"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="portfolio">Portfolio / Experience</label>
+                <textarea id="portfolio" name="portfolio" placeholder="Share your work, past projects, or relevant experience" rows="3"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="about_you">About Yourself</label>
+                <textarea id="about_you" name="about_you" placeholder="Tell us a bit about yourself, your role, and your goals" rows="3"></textarea>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="form-actions">
+                <button type="button" onclick="goBackToCart()" class="btn-secondary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 12H5M12 19l-7-7 7-7"></path>
+                    </svg>
+                    Back to Cart
+                </button>
+                
+                <button type="button" onclick="proceedToPayment()" class="btn-payment" id="paymentBtn">
+                    <span>Proceed to Payment</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Save as Draft Option -->
+            <div class="save-draft">
+                <button type="button" onclick="saveAsDraft()" class="btn-draft">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"></path>
+                        <path d="M17 21v-4H7v4M12 7v6M9 10h6"></path>
+                    </svg>
+                    Save as Draft
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- PAYMENT MODAL (for future implementation) -->
+<div id="paymentModal" class="payment-modal hidden">
+    <div class="payment-container">
+        <div class="payment-header">
+            <h2 class="payment-title">Payment</h2>
+            <button onclick="closePayment()" class="payment-close-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round"></path>
+                </svg>
+            </button>
+        </div>
+        
+        <div class="payment-content">
+            <div class="payment-amount">
+                <span>Total Amount:</span>
+                <span class="amount">₹<span id="paymentAmount">0</span></span>
+            </div>
+            
+            <div class="payment-methods">
+                <h4>Select Payment Method</h4>
+                <div class="payment-options">
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="card" checked="">
+                        <span class="option-content">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                                <path d="M2 10h20"></path>
+                            </svg>
+                            Credit/Debit Card
+                        </span>
+                    </label>
+                    
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="upi">
+                        <span class="option-content">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M12 2v20M2 12h20"></path>
+                            </svg>
+                            UPI
+                        </span>
+                    </label>
+                    
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="netbanking">
+                        <span class="option-content">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M3 10h18M7 15h1M12 15h1M17 15h1"></path>
+                                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                            </svg>
+                            Net Banking
+                        </span>
+                    </label>
+                </div>
+            </div>
+            
+            <button onclick="processPayment()" class="btn-pay-now">
+                Pay ₹<span id="payAmount">0</span>
+            </button>
+            
+            <p class="secure-payment">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0110 0v4"></path>
+                </svg>
+                Secure 256-bit SSL encryption
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- Floating Cart Icon -->
+    <div id="floatingCart" class="floating-cart" onclick="cartManager.openCart()" style="display: flex; opacity: 1; visibility: visible;">
+        <div class="cart-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="9" cy="21" r="1"></circle>
+                <circle cx="20" cy="21" r="1"></circle>
+                <path d="M1 1h4l2.5 13h13L23 5H6"></path>
+            </svg>
+            <span id="cartCount" class="cart-count">0</span>
+        </div>
+        <span class="cart-tooltip">View Cart</span>
+    </div>
+
+
+<script>
+
+    let hasWritten = false;
+
+    // ========= Preloader =========
+$(window).on('load', function () {
+    $('.preloader').fadeOut(500, function () { $(this).remove(); });
+    runHeroSequence();
+});
+
+
+// ===== DYNAMIC NAV & CURSOR COLOR BASED ON SECTION THEME =====
+
+
+
+$(window).on('scroll', function () {
+    const scrollPos = $(window).scrollTop();
+    const windowHeight = $(window).height();
+
+    $('section').each(function () {
+        const sectionTop = $(this).offset().top;
+        const sectionHeight = $(this).outerHeight();
+        const sectionBottom = sectionTop + sectionHeight;
+        const theme = $(this).data('theme');
+
+        // Check if section is in view
+        if (scrollPos + windowHeight / 2 >= sectionTop && scrollPos + windowHeight / 2 < sectionBottom) {
+            if (theme === 'light') {
+                $('nav').addClass('dark');
+                $('.cursor').addClass('dark');
+            } else {
+                $('nav').removeClass('dark');
+                $('.cursor').removeClass('dark');
+            }
+        }
+    });
+});
+
+
+// Smooth motion (optional cinematic trailing)
+let mouseX = 0, mouseY = 0, currentX = 0, currentY = 0;
+document.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+});
+function smoothCursor() {
+    currentX += (mouseX - currentX) * 0.1;
+    currentY += (mouseY - currentY) * 0.1;
+    cursor.style.left = `${currentX}px`;
+    cursor.style.top = `${currentY}px`;
+    requestAnimationFrame(smoothCursor);
+}
+smoothCursor();
+
+
+// ========= Smooth nav scroll =========
+$('nav a').on('click', function (e) {
+    e.preventDefault();
+    const target = $(this).attr('href');
+    $('html, body').animate({ scrollTop: $(target).offset().top }, 800);
+});
+
+// ========= Scroll to Top =========
+$(window).on('scroll', function () {
+    if ($(this).scrollTop() > 300) $('#scrollToTop').addClass('show'); else $('#scrollToTop').removeClass('show');
+});
+$('#scrollToTop').on('click', () => $('html, body').animate({ scrollTop: 0 }, 800));
+
+
+// ===== NAV ACTIVE SECTION HIGHLIGHT =====
+$(window).on('scroll', function () {
+    const scrollPos = $(window).scrollTop();
+
+    $('section').each(function () {
+        const sectionTop = $(this).offset().top - 250;
+        const sectionBottom = sectionTop + $(this).outerHeight();
+        const id = $(this).attr('id');
+
+        if (scrollPos >= sectionTop && scrollPos < sectionBottom) {
+            $('nav a').removeClass('active');
+            $('nav a[href="#' + id + '"]').addClass('active');
+        }
+    });
+});
+
+
+// ========= Projects filter =========
+$('.filter-btn').on('click', function () {
+    const f = $(this).data('filter');
+    $('.filter-btn').removeClass('active'); $(this).addClass('active');
+    if (f === 'all') $('.project-card').removeClass('hidden');
+    else { $('.project-card').addClass('hidden'); $(`.project-card[data-category="${f}"]`).removeClass('hidden'); }
+});
+
+// ========= WhatsApp =========
+function sendWhatsApp() {
+    const name = $('#name').val(), email = $('#email').val(), message = $('#message').val();
+    if (!name || !email || !message) { alert('Please fill in all fields'); return; }
+    const text = `Hi Vansh,\n\nName: ${name}\nEmail: ${email}\n\nMessage: ${message}`;
+    const whatsappURL = `https://wa.me/919662190718?text=${encodeURIComponent(text)}`;
+    window.open(whatsappURL, '_blank');
+    const ok = $('#confirmationMessage'); ok.addClass('show'); setTimeout(() => ok.removeClass('show'), 3000);
+    $('#contactForm')[0].reset();
+}
+function downloadCV() {
+    const a = document.createElement('a');
+    a.href = "resume.pdf";
+    a.download = "resume.pdf";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+}
+// ========= HERO TIMELINE =========
+function runHeroSequence() {
+    const $top = $('#heroTop');
+    const $main = $('#heroMain');
+    const $block = $('#heroSeq');
+    const $photo = $('#heroPhoto');
+    const $name = $('#heroNameOverlay');
+
+    // Step 1 + 2: show lines
+    $top.addClass('showTop');
+    $main.addClass('showMain');
+
+    // Step 3: move block up slightly
+    setTimeout(() => { $block.addClass('move-up'); }, 1700);
+
+    // Step 4: show photo
+    setTimeout(() => { $photo.addClass('reveal'); }, 2100);
+
+    // Step 5: overlay name after photo
+    setTimeout(() => { $name.addClass('reveal'); }, 2700);
+}
+
+// ========= SKILLS ANIMATION (Intersection + stagger) =========
+(function () {
+    const $skills = $('.skill-circle');
+    const radius = 54;
+    const C = 2 * Math.PI * radius;
+
+    function animateOne($el, i) {
+        const pct = Number($el.attr('data-percentage')) || 0;
+        const $prog = $el.find('.progress');
+        const $label = $el.find('.percent');
+        $prog.css({ strokeDasharray: C, strokeDashoffset: C });
+
+        // circle fill
+        const offset = C - (pct / 100) * C;
+        setTimeout(() => { $prog.css({ transition: 'stroke-dashoffset 1.8s ease', strokeDashoffset: offset }); }, 80 + i * 200);
+
+        // number
+        let n = 0;
+        const step = Math.max(12, Math.floor(1500 / Math.max(1, pct)));
+        const timer = setInterval(() => { n++; $label.text((n <= pct ? n : pct) + '%'); if (n >= pct) clearInterval(timer); }, step);
+    }
+
+    const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                $skills.each(function (i) { animateOne($(this), i); });
+                io.disconnect();
+            }
+        });
+    }, { threshold: .35 });
+
+    const grid = document.querySelector('.skills-grid');
+    if ('IntersectionObserver' in window && grid) io.observe(grid); else $skills.each(function (i) { animateOne($(this), i); });
+})();
+
+// ========= Section fade-in on scroll (keep) =========
+function fadeInOnScroll() {
+    $('.about, .projects, .contact').each(function () {
+        const et = $(this).offset().top, eb = et + $(this).outerHeight();
+        const vt = $(window).scrollTop(), vb = vt + $(window).height();
+        if (eb > vt && et < vb) { $(this).css('opacity', '1'); }
+    });
+}
+$(window).on('scroll', fadeInOnScroll); fadeInOnScroll();
+
+// ====== NAV COLOR CHANGE ON SCROLL ======
+$(window).on('scroll', function () {
+    const scrollPos = $(window).scrollTop();
+    const aboutTop = $('#about').offset().top - 200;
+    const contactTop = $('#contact').offset().top - 200;
+    const aboutBottom = $('#about').offset().top + $('#about').outerHeight();
+    const contactBottom = $('#contact').offset().top + $('#contact').outerHeight();
+
+    const nav = $('nav');
+
+    // ===== NAV & CURSOR COLOR BASED ON SECTION =====
+    $(window).on('scroll', function () {
+        const scrollPos = $(window).scrollTop();
+
+        const heroTop = $('#hero').offset().top;
+        const aboutTop = $('#about').offset().top;
+        const workTop = $('#work').offset().top;
+        const contactTop = $('#contact').offset().top;
+
+        const heroBottom = heroTop + $('#hero').outerHeight();
+        const aboutBottom = aboutTop + $('#about').outerHeight();
+        const workBottom = workTop + $('#work').outerHeight();
+        const contactBottom = contactTop + $('#contact').outerHeight();
+
+        const nav = $('nav');
+        const cursor = document.querySelector('.cursor');
+
+        // 🔲 Light sections: About, Contact → Black cursor + black nav
+        if ((scrollPos >= aboutTop && scrollPos < aboutBottom) ||
+            (scrollPos >= contactTop && scrollPos < contactBottom)) {
+            nav.addClass('dark');
+            cursor.classList.add('dark');
+        }
+        // ⚫ Dark sections: Hero, Projects → White cursor + white nav
+        else if ((scrollPos >= heroTop && scrollPos < heroBottom) ||
+            (scrollPos >= workTop && scrollPos < workBottom)) {
+            nav.removeClass('dark');
+            cursor.classList.remove('dark');
+        }
+    });
+
+});
+
+
+// ===== HANDWRITING ANIMATION =====
+$(window).on('scroll', function () {
+    const aboutTop = $('#about').offset().top;
+    const scrollTop = $(window).scrollTop();
+    const winHeight = $(window).height();
+
+    if (scrollTop + winHeight > aboutTop + 100) {
+        startHandwriting();
+    }
+});
+
+
+
+function startHandwriting() {
+    if (hasWritten) return;
+    hasWritten = true;
+
+    const text =
+        "Hi, I'm Vansh 👋\n" +
+        "I’m a creative web designer and developer passionate about\n" +
+        "crafting clean, modern, and meaningful digital experiences.\n" +
+        "I blend design and code to build websites that speak, move,\n" +
+        "and inspire.";
+
+    const textElement = document.getElementById('handwriting-text');
+    const pencil = document.querySelector('.pencil');
+
+    let i = 0;
+
+    function type() {
+        if (i < text.length) {
+            textElement.textContent += text.charAt(i);
+            pencil.style.opacity = 1;
+            const rect = textElement.getBoundingClientRect();
+            pencil.style.transform = `translate(${rect.width / 8}px, ${rect.height / 12}px) rotate(-8deg)`;
+            i++;
+            setTimeout(type, 50); // typing speed
+        } else {
+            pencil.style.opacity = 0;
+        }
+    }
+
+    setTimeout(type, 800); // small delay before start
+}
+// DEBUG: Check if elements exist
+console.log('Checking handwriting elements:');
+console.log('Has written flag:', hasWritten);
+console.log('Handwriting text element:', document.getElementById('handwriting-text'));
+console.log('Pencil element:', document.querySelector('.pencil'));
+
+// Force start handwriting after 3 seconds
+setTimeout(function() {
+    console.log('Forcing handwriting to start...');
+    startHandwriting();
+}, 3000);
+
+// Test if we can manually write to the element
+setTimeout(function() {
+    const testEl = document.getElementById('handwriting-text');
+    if (testEl) {
+        testEl.textContent = 'TEST - This is a test message';
+        testEl.style.color = 'red';
+        console.log('Test message written');
+    } else {
+        console.log('TEST FAILED: Element still not found');
+    }
+}, 1000);
+
+
+// ---------------------------
+//   ELITE ASSISTANT ENGINE
+// ---------------------------
+
+// DOM
+const chatbot = document.getElementById('chatbot');
+const chatbotToggle = document.getElementById('chatbotToggle');
+const chatbotClose = document.getElementById('chatbotClose');
+const chatbotMessages = document.getElementById('chatbotMessages');
+const chatInput = document.getElementById('chatInput');
+const sendBtn = document.getElementById('sendBtn');
+
+// Typing animation element
+let typingDiv = null;
+
+// SOCIAL + PROJECT LINKS
+const LINKS = {
+    instagram: "https://www.instagram.com/2vansh80?igsh=bHYyeW1xbjI5emU",
+    github: "https://github.com/elitevansh2005",
+    linkedin: "https://www.linkedin.com/in/vansh-chaudhari-0b4a9620a",
+    whatsapp: "https://wa.me/919662190718",
+    workout: "https://eliteworkouttracker.netlify.app/",
+    fitness: "https://vanshelitefitness.netlify.app/",
+};
+
+const NAME = "Elite Assistant";
+
+// ---------------------------
+// CHAT WINDOW TOGGLE
+// ---------------------------
+
+chatbotToggle.addEventListener('click', () => {
+    chatbot.style.display = 'flex';
+    chatbotToggle.style.display = 'none';
+});
+
+chatbotClose.addEventListener('click', () => {
+    chatbot.style.display = 'none';
+    chatbotToggle.style.display = 'flex';
+});
+
+
+
+
+// ---------------------------
+// TYPING ANIMATION
+// ---------------------------
+
+function showTyping() {
+    typingDiv = document.createElement('div');
+    typingDiv.className = "bot-message typing";
+    typingDiv.innerHTML = `<span>${NAME} is typing</span><span class="dots">...</span>`;
+    chatbotMessages.appendChild(typingDiv);
+    chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+}
+
+function hideTyping() {
+    if (typingDiv) {
+        typingDiv.remove();
+        typingDiv = null;
+    }
+}
+
+// ---------------------------
+// SEND MESSAGE
+// ---------------------------
+
+sendBtn.addEventListener('click', sendMessage);
+chatInput.addEventListener('keypress', e => {
+    if (e.key === "Enter") sendMessage();
+});
+
+function sendMessage() {
+    const text = chatInput.value.trim();
+    if (!text) return;
+
+    // USER MESSAGE
+    const userMsg = document.createElement('div');
+    userMsg.className = 'user-message';
+    userMsg.textContent = text;
+    chatbotMessages.appendChild(userMsg);
+    chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+
+    chatInput.value = '';
+
+    // Start typing animation
+    showTyping();
+
+    setTimeout(() => {
+        hideTyping();
+        processBotReply(text);
+    }, 900); // typing delay
+}
+
+// ---------------------------
+// PROCESS BOT REPLY
+// ---------------------------
+
+function processBotReply(text) {
+    const reply = getBotResponse(text);
+
+    // Auto Actions
+    switch (reply) {
+        case "__OPEN_INSTAGRAM__":
+            window.open(LINKS.instagram, "_blank");
+            return botSay("Say less bro — opening Insta.");
+        case "__OPEN_GITHUB__":
+            window.open(LINKS.github, "_blank");
+            return botSay("Alright, GitHub opened.");
+        case "__OPEN_LINKEDIN__":
+            window.open(LINKS.linkedin, "_blank");
+            return botSay("Done. LinkedIn up.");
+        case "__OPEN_WHATSAPP__":
+            window.open(LINKS.whatsapp, "_blank");
+            return botSay("Opening WhatsApp. Go talk your thing.");
+        case "__OPEN_WORKOUT__":
+            window.open(LINKS.workout, "_blank");
+            return botSay("Workout Tracker is open. Stay locked in.");
+        case "__OPEN_FITNESS__":
+            window.open(LINKS.fitness, "_blank");
+            return botSay("Fitness site opened. Clean work.");
+        case "__SCROLL_ABOUT__":
+            document.querySelector('#about').scrollIntoView({ behavior: "smooth" });
+            return botSay("Scrollin’ to About. ");
+        case "__SCROLL_WORK__":
+            document.querySelector('#work').scrollIntoView({ behavior: "smooth" });
+            return botSay("Heading to Work section.");
+        case "__SCROLL_CONTACT__":
+            document.querySelector('#contact').scrollIntoView({ behavior: "smooth" });
+            return botSay("Going to Contact section.");
+    }
+
+    // Normal Text Reply
+    botSay(reply);
+}
+
+// ---------------------------
+// BOT MESSAGE RENDER
+// ---------------------------
+
+function botSay(text) {
+    const botMsg = document.createElement('div');
+    botMsg.className = 'bot-message';
+    botMsg.innerHTML = text;
+    chatbotMessages.appendChild(botMsg);
+
+    chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+}
+
+// ---------------------------
+// SMART INTENT DETECTION ENGINE
+// ---------------------------
+
+function match(input, patterns) {
+    return patterns.some(p => {
+        if (typeof p === "string") return input.includes(p);
+        if (p instanceof RegExp) return p.test(input);
+    });
+}
+
+// ----------------------------------------
+// MAIN BRAIN: getBotResponse()
+// ----------------------------------------
+
+function getBotResponse(raw) {
+    const input = raw.toLowerCase().trim();
+
+    // ---- GREETINGS ----
+    if (match(input, ["hi", "hello", "hey", "yo"]))
+        return "Yo, what's good?";
+
+    if (match(input, ["how are you", "you good"]))
+        return "Solid. What's up with you?";
+
+    // ---- ABOUT YOU (VANSH) ----
+    if (match(input, ["who is vansh", "about vansh", "tell me about vansh"]))
+        return "Vansh — front-end dev from Rajkot. Sharp eye for design. Serious about fitness. Clean code. Clean life.";
+
+    if (match(input, ["age", "how old"]))
+        return "He's 20. Born 22 Oct 2005.";
+
+    if (match(input, ["birthday", "born"]))
+        return "22 October, 2005.";
+
+    if (match(input, ["from", "live"]))
+        return "Rajkot, Gujarat.";
+
+    // ---- SKILLS ----
+    if (match(input, ["skill", "skills", "what can he do"]))
+        return "HTML5, CSS3, JS, jQuery, Bootstrap — all clean, all responsive.";
+
+    if (match(input, ["html"]))
+        return "HTML5? Light work.";
+
+    if (match(input, ["css"]))
+        return "CSS3 — animations, layouts, everything smooth.";
+
+    if (match(input, ["javascript", "js"]))
+        return "JS — he builds clean, interactive UI.";
+
+    if (match(input, ["jquery"]))
+        return "Yep, jQuery too. Quick DOM magic.";
+
+    if (match(input, ["bootstrap"]))
+        return "Bootstrap — fast and responsive builds.";
+
+    // ---- PROJECTS ----
+    if (match(input, ["workout tracker", "gym tracker", "open workout"]))
+        return "__OPEN_WORKOUT__";
+
+    if (match(input, ["fitness website", "fitness profile", "open fitness"]))
+        return "__OPEN_FITNESS__";
+
+    if (match(input, ["project", "projects", "work", "portfolio"]))
+        return "Check the Featured Work section — or tell me a project name and I'll open it.";
+
+    // ---- SOCIAL ACTIONS ----
+    if (match(input, ["instagram", "insta", "ig", "open instagram"]))
+        return "__OPEN_INSTAGRAM__";
+
+    if (match(input, ["github", "git"]))
+        return "__OPEN_GITHUB__";
+
+    if (match(input, ["linkedin", "linkdin"]))
+        return "__OPEN_LINKEDIN__";
+
+    if (match(input, ["whatsapp", "open whatsapp"]))
+        return "__OPEN_WHATSAPP__";
+
+    // ---- SCROLLING ----
+    if (match(input, ["about section", "about me", "go to about"]))
+        return "__SCROLL_ABOUT__";
+
+    if (match(input, ["work section", "projects section"]))
+        return "__SCROLL_WORK__";
+
+    if (match(input, ["contact", "contact me"]))
+        return "__SCROLL_CONTACT__";
+
+    // ---- CONTACT INFO ----
+    if (match(input, ["email"]))
+        return "Mail him here → 2vansh80@gmail.com";
+
+    if (match(input, ["phone", "number"]))
+        return "WhatsApp is best. Clean + fast.";
+
+    // ---- PERSONALITY RESPONSES ----
+    if (match(input, ["music", "phonk"]))
+        return "Bro loves phonk. Gym mode activated.";
+
+    if (match(input, ["hobby", "interests"]))
+        return "Gym, swimming, web design, clean UI.";
+
+    if (match(input, ["motivation", "inspire"]))
+        return "Lock in. Stay sharp. Keep building.";
+
+    // ---- GOODBYES ----
+    if (match(input, ["bye", "see you"]))
+        return "Aight bro, catch you later.";
+
+    // ---- DEFAULT / FALLBACK ----
+    return "Not sure what you mean, bro — try rephrasing.";
+}
+if (window.matchMedia("(hover: none)").matches || window.innerWidth < 850) {
+    const cursor = document.querySelector(".cursor");
+    if (cursor) cursor.style.display = "none";
+}
+
+
+/* =========================================================
+   AUTO POPUP GREETING MESSAGE
+========================================================= */
+
+const greeting = document.getElementById("chatbotGreeting");
+const chatOpenBtn = document.getElementById("chatbotToggle");
+const chatBox = document.getElementById("chatbot");
+
+// 1) Show greeting 2 seconds after page load
+setTimeout(() => {
+    if (chatBox.style.display !== "flex") {
+        greeting.classList.add("show");
+    }
+}, 2000);
+
+// 2) Hide greeting when chatbot is opened
+chatOpenBtn.addEventListener("click", () => {
+    greeting.classList.remove("show");
+});
+
+// 3) Optional: hide greeting if user scrolls down
+window.addEventListener("scroll", () => {
+    greeting.classList.remove("show");
+});
+
+// ===== MOBILE NAV MENU (Fixed) =====
+const navToggle = document.getElementById("navToggle");
+const mobileMenu = document.getElementById("mobileMenu");
+const navClose = document.getElementById("navClose");
+
+navToggle.addEventListener("click", () => {
+    mobileMenu.classList.toggle("show"); // opens menu on mobile
+});
+
+navClose.addEventListener("click", () => {
+    mobileMenu.classList.remove("show"); // closes menu on mobile only
+});
+
+// ===== Auto-detect when chatbot overlaps white sections =====
+function checkChatbotBackground() {
+    const bot = document.getElementById("chatbot");
+    const rect = bot.getBoundingClientRect();
+
+    // Get element behind bot
+    const elem = document.elementFromPoint(rect.left + 20, rect.top + 20);
+
+    if (!elem) return;
+
+    const whiteSections = ["about", "contact"];
+
+    if (whiteSections.includes(elem.closest("section")?.id)) {
+        document.body.classList.add("light-bg");
+    } else {
+        document.body.classList.remove("light-bg");
+    }
+}
+
+setInterval(checkChatbotBackground, 200);
+
+
+
+
+</script>
+
+<script>
+
+document.querySelectorAll(".project-card").forEach(card=>{
+
+  const projectId = card.dataset.project;
+
+  fetch(`api/get-reviews.php?project_id=${projectId}`)
+  .then(res=>res.json())
+  .then(data=>{
+
+    const ratingEl = card.querySelector(".avg-rating");
+
+    if(!ratingEl) return;
+
+    if(!data.length){
+      ratingEl.innerText = "★ 0.0 · 0 reviews";
+      return;
+    }
+
+    let total = 0;
+
+    data.forEach(r=>{
+      total += Number(r.rating);
+    });
+
+    let avg = (total / data.length).toFixed(1);
+
+    ratingEl.innerText = `★ ${avg} · ${data.length} reviews`;
+
+  });
+
+});
+
+
+
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Get elements
+    const navToggle = document.getElementById('navToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileClose = document.getElementById('mobileClose');
+    
+    // Create overlay
+    const overlay = document.createElement('div');
+    overlay.className = 'menu-overlay';
+    document.body.appendChild(overlay);
+    
+    // Check if elements exist
+    if (!navToggle || !mobileMenu || !mobileClose) {
+        console.log('Mobile menu elements not found');
+        return;
+    }
+    
+    // Open menu
+    navToggle.addEventListener('click', function() {
+        mobileMenu.classList.add('active');
+        overlay.classList.add('active');
+        document.body.style.overflow = 'hidden'; // Prevent scrolling
+    });
+    
+    // Close menu function
+    function closeMenu() {
+        mobileMenu.classList.remove('active');
+        overlay.classList.remove('active');
+        document.body.style.overflow = ''; // Restore scrolling
+    }
+    
+    // Close with X button
+    mobileClose.addEventListener('click', closeMenu);
+    
+    // Close when clicking overlay
+    overlay.addEventListener('click', closeMenu);
+    
+    // Close when clicking on a link
+    const menuLinks = mobileMenu.querySelectorAll('.mobile-link');
+    menuLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href');
+            const targetElement = document.querySelector(targetId);
+            
+            if (targetElement) {
+                targetElement.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+            
+            closeMenu();
+        });
+    });
+    
+    // Close menu with Escape key
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && mobileMenu.classList.contains('active')) {
+            closeMenu();
+        }
+    });
+    
+    // Handle window resize
+    window.addEventListener('resize', function() {
+        if (window.innerWidth > 768 && mobileMenu.classList.contains('active')) {
+            closeMenu();
+        }
+    });
+});
+</script>
+
+<script>
+// Force animations to run on page load
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('Running forced animations...');
+    
+    // Force handwriting animation to start
+    setTimeout(function() {
+        if (!hasWritten) {
+            startHandwriting();
+        }
+    }, 1000);
+    
+    // Force skills animation
+    setTimeout(function() {
+        const $skills = $('.skill-circle');
+        if ($skills.length) {
+            $skills.each(function (i) { 
+                const pct = Number($(this).attr('data-percentage')) || 0;
+                const radius = 54;
+                const C = 2 * Math.PI * radius;
+                const $prog = $(this).find('.progress');
+                const $label = $(this).find('.percent');
+                
+                $prog.css({ strokeDasharray: C, strokeDashoffset: C });
+                
+                const offset = C - (pct / 100) * C;
+                setTimeout(() => { 
+                    $prog.css({ transition: 'stroke-dashoffset 1.8s ease', strokeDashoffset: offset }); 
+                }, 100 + i * 200);
+                
+                // Animate percentage
+                let n = 0;
+                const step = Math.max(12, Math.floor(1500 / Math.max(1, pct)));
+                const timer = setInterval(() => { 
+                    n++; 
+                    $label.text((n <= pct ? n : pct) + '%'); 
+                    if (n >= pct) clearInterval(timer); 
+                }, step);
+            });
+        }
+    }, 500);
+});
+</script>
+
+
+
+<script src="https://localhost/index/assets/js/reviews.js"></script>
+<script src="https://localhost/index/assets/js/services.js"></script>
+
+
+
+<div class="menu-overlay"></div></body></html>
